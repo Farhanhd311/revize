@@ -2,24 +2,40 @@
 import Button from "../layout/Button.astro";
 import Magnet from "../react/Magnet";
 import { waLink } from "../../config";
+import { getLang } from "../../i18n";
+
+const t = {
+  id: {
+    title: "Siap punya website untuk usaha Anda?",
+    body: "Konsultasi gratis, tanpa kewajiban memesan. Ceritakan usaha Anda, kami bantu pilih paket yang pas. Kalau paket yang lebih hemat sudah cukup, kami akan bilang.",
+    wa: "Halo Revize, saya mau konsultasi gratis.",
+    cta: "Konsultasi via WhatsApp",
+  },
+  en: {
+    title: "Ready to get a website for your business?",
+    body: "A free consultation, with no obligation to order. Tell us about your business and we'll help you pick the right package. If a cheaper package is enough, we'll tell you.",
+    wa: "Hi Revize, I'd like a free consultation.",
+    cta: "Chat with us on WhatsApp",
+  },
+}[getLang(Astro.currentLocale)];
 ---
 
 <section data-cta class="bg-lime text-ink">
   <div class="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-32">
-    <h2 data-cta-title class="max-w-5xl text-4xl leading-[1.05] font-bold md:text-7xl">Siap punya website untuk usaha Anda?</h2>
+    <h2 data-cta-title class="max-w-5xl text-4xl leading-[1.05] font-bold md:text-7xl">{t.title}</h2>
     <p data-cta-fade class="mt-6 max-w-xl text-lg md:text-xl">
-      Konsultasi gratis, tanpa kewajiban memesan. Ceritakan usaha Anda, kami bantu pilih paket yang pas. Kalau paket yang lebih hemat sudah cukup, kami akan bilang.
+      {t.body}
     </p>
     <div data-cta-fade class="mt-10">
       <Magnet client:visible padding={60} magnetStrength={3}>
         <Button
           variant="ink"
-          href={waLink("Halo Revize, saya mau konsultasi gratis.")}
+          href={waLink(t.wa)}
           target="_blank"
           rel="noopener"
           class="min-h-14 px-8 text-lg"
         >
-          Konsultasi via WhatsApp
+          {t.cta}
         </Button>
       </Magnet>
     </div>

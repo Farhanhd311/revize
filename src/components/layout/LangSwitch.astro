@@ -1,0 +1,33 @@
+---
+// ID | EN pill. Links to the same page in the other language; the current one is lime.
+import { getLang, switchHref, type Lang } from "../../i18n";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const langs: { code: Lang; label: string; name: string }[] = [
+  { code: "id", label: "ID", name: "Bahasa Indonesia" },
+  { code: "en", label: "EN", name: "English" },
+];
+---
+
+<nav
+  aria-label={lang === "en" ? "Choose language" : "Pilih bahasa"}
+  class:list={["inline-flex shrink-0 rounded-full border-2 border-current p-0.5 text-sm font-semibold", className]}
+>
+  {langs.map((l) => (
+    <a
+      href={switchHref(Astro.url.pathname, l.code)}
+      hreflang={l.code}
+      lang={l.code}
+      aria-label={l.name}
+      aria-current={l.code === lang ? "true" : undefined}
+      class="inline-flex size-11 items-center justify-center rounded-full hover:underline aria-[current=true]:bg-lime aria-[current=true]:text-ink aria-[current=true]:no-underline"
+    >
+      {l.label}
+    </a>
+  ))}
+</nav>

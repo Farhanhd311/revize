@@ -3,6 +3,24 @@ import Button from "../layout/Button.astro";
 import Magnet from "../react/Magnet";
 import Threads from "../react/Threads";
 import { waLink } from "../../config";
+import { getLang } from "../../i18n";
+
+const t = {
+  id: {
+    label: "Jasa pembuatan website untuk UMKM",
+    title: ["Usaha Anda layak punya ", "website sendiri", "."],
+    lead: "Kami buatkan website untuk usaha seperti katering, salon, dan bengkel. Tampil rapi di HP, lebih mudah ditemukan di Google, dan biayanya jelas sejak awal.",
+    wa: "Halo Revize, saya mau tanya soal pembuatan website untuk usaha saya.",
+    cta: "Tanya dulu via WhatsApp",
+  },
+  en: {
+    label: "Website design for small businesses",
+    title: ["Your business deserves ", "its own website", "."],
+    lead: "We build websites for businesses like caterers, salons, and repair shops. They look great on phones, are easier to find on Google, and the cost is clear from day one.",
+    wa: "Hi Revize, I'd like to ask about getting a website for my business.",
+    cta: "Ask us on WhatsApp",
+  },
+}[getLang(Astro.currentLocale)];
 ---
 
 <!-- Runs before the hero is parsed so the title never flashes before GSAP hides it -->
@@ -37,26 +55,26 @@ import { waLink } from "../../config";
 
   <div class="mx-auto w-full max-w-7xl px-4 md:px-8">
     <p data-hero-in data-hero-fade class="inline-flex rounded-full border-2 border-cream/40 px-4 py-1.5 text-sm font-semibold">
-      Jasa pembuatan website untuk UMKM
+      {t.label}
     </p>
 
     <h1 data-hero-in data-hero-title class="mt-4 max-w-5xl text-[2.5rem] leading-[1.05] font-bold sm:mt-6 sm:text-5xl md:text-7xl xl:text-8xl">
-      Usaha Anda layak punya <span class="text-lime">website sendiri</span>.
+      {t.title[0]}<span class="text-lime">{t.title[1]}</span>{t.title[2]}
     </h1>
 
     <p data-hero-in data-hero-fade class="mt-4 max-w-xl text-lg text-cream/90 sm:mt-6 md:text-xl">
-      Kami buatkan website untuk usaha seperti katering, salon, dan bengkel. Tampil rapi di HP, lebih mudah ditemukan di Google, dan biayanya jelas sejak awal.
+      {t.lead}
     </p>
 
     <div data-hero-in data-hero-fade class="mt-6 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
       <Magnet client:load padding={60} magnetStrength={3}>
         <Button
-          href={waLink("Halo Revize, saya mau tanya soal pembuatan website untuk usaha saya.")}
+          href={waLink(t.wa)}
           target="_blank"
           rel="noopener"
           class="min-h-14 w-full gap-2 px-8 text-lg sm:w-auto"
         >
-          Tanya dulu via WhatsApp
+          {t.cta}
           <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 sm:hidden" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>

@@ -11,5 +11,12 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
+  // Indonesian keeps the unprefixed URLs (/layanan); English lives under /en (/en/layanan).
+  i18n: {
+    defaultLocale: 'id',
+    locales: ['id', 'en'],
+    routing: { prefixDefaultLocale: false }
+  },
+
   integrations: [react(), sitemap()]
 });

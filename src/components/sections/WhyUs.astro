@@ -1,23 +1,39 @@
 ---
 import VariableProximity from "../react/VariableProximity";
+import { getLang } from "../../i18n";
 
-const points = [
-  { title: "Biaya jelas sejak awal", body: "Anda tahu biayanya sebelum kami mulai. Biaya tahun berikutnya juga kami tulis terbuka." },
-  // TODO: ganti dengan "Selesai dalam X hari" setelah angkanya final.
-  { title: "Jadwal jelas", body: "Kapan website selesai, kami sepakati bersama sejak awal." },
-  { title: "Rapi di HP", body: "Pelanggan Anda kebanyakan mencari lewat HP. Jadi website kami rancang untuk HP dulu." },
-  // TODO: tambahkan detail masa dukungan setelah final.
-  { title: "Dijaga setelah online", body: "Kami bantu menjaga website Anda tetap jalan dan aman setelah tayang." },
-];
+// TODO: ganti "Jadwal jelas" dengan "Selesai dalam X hari" dan tambahkan detail masa dukungan setelah final.
+const t = {
+  id: {
+    label: "Kenapa Revize",
+    title: "Website yang bikin pelanggan percaya, tanpa bikin Anda pusing.",
+    points: [
+      { title: "Biaya jelas sejak awal", body: "Anda tahu biayanya sebelum kami mulai. Biaya tahun berikutnya juga kami tulis terbuka." },
+      { title: "Jadwal jelas", body: "Kapan website selesai, kami sepakati bersama sejak awal." },
+      { title: "Rapi di HP", body: "Pelanggan Anda kebanyakan mencari lewat HP. Jadi website kami rancang untuk HP dulu." },
+      { title: "Dijaga setelah online", body: "Kami bantu menjaga website Anda tetap jalan dan aman setelah tayang." },
+    ],
+  },
+  en: {
+    label: "Why Revize",
+    title: "A website your customers trust, without the headache for you.",
+    points: [
+      { title: "Clear costs from the start", body: "You know the cost before we begin. We also write down the following years' costs openly." },
+      { title: "Clear schedule", body: "We agree together, from the start, on when your website will be ready." },
+      { title: "Great on phones", body: "Most of your customers search on their phones. So we design your website for phones first." },
+      { title: "Looked after once live", body: "We help keep your website running and secure after launch." },
+    ],
+  },
+}[getLang(Astro.currentLocale)];
 ---
 
 <section class="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-32">
-  <p class="font-semibold text-violet">Kenapa Revize</p>
+  <p class="font-semibold text-violet">{t.label}</p>
   <!-- Only hydrated with a mouse and no reduced motion; otherwise the server-rendered text stays static. -->
   <h2 class="mt-4 max-w-5xl text-3xl leading-tight font-medium md:text-6xl">
     <VariableProximity
       client:media="(pointer: fine) and (prefers-reduced-motion: no-preference)"
-      label="Website yang bikin pelanggan percaya, tanpa bikin Anda pusing."
+      label={t.title}
       fromFontVariationSettings="'wght' 500"
       toFontVariationSettings="'wght' 900"
       radius={140}
@@ -25,7 +41,7 @@ const points = [
   </h2>
 
   <ul class="mt-16 grid gap-10 md:grid-cols-2 xl:grid-cols-4">
-    {points.map((p) => (
+    {t.points.map((p) => (
       <li class="border-t-2 border-ink pt-6">
         <span class="inline-flex size-10 items-center justify-center rounded-full bg-lime text-ink" aria-hidden="true">
           <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">

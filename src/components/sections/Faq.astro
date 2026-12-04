@@ -3,50 +3,87 @@ interface Props {
   items?: { q: string; a: string }[]; // defaults to the home page FAQ; `a` is trusted HTML (our own copy only)
 }
 
-import { fixedPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../../data/packages";
+import { getPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../../data/packages";
+import { getLang, href } from "../../i18n";
 
-const start = fixedPackages[0];
-const priceAnswer = INTRO_PRICING
-  ? `Mulai ${rupiah(start.introPrice!)} untuk paket ${start.short}, dengan harga perkenalan bagi 5 klien pertama.`
-  : `Mulai ${rupiah(start.price!)} untuk paket ${start.short}.`;
+const lang = getLang(Astro.currentLocale);
+const { fixedPackages } = getPackages(lang);
+const [start, profil, katalog] = fixedPackages;
+const link = (text: string) => `<a href="${href(lang, "/layanan")}" class="font-semibold text-violet underline underline-offset-4">${text}</a>`;
 
 // TODO: jawaban mengikuti FAQ di LAYANAN.md. Harga sudah final; cek ulang durasi saat final.
-const homeFaqs = [
-  {
-    q: "Berapa biaya pembuatan website?",
-    a: SHOW_PRICES
-      ? `${priceAnswer} Rincian semua paket ada di <a href="/layanan" class="font-semibold text-violet underline underline-offset-4">halaman Paket</a>.`
-      : "Tergantung paket yang Anda pilih: Start, Profil, Katalog, atau Custom. Setelah konsultasi gratis, kami kirim penawaran tertulis dengan harga yang jelas.",
+const t = {
+  id: {
+    title: "Pertanyaan yang sering ditanyakan",
+    faqs: [
+      {
+        q: "Berapa biaya pembuatan website?",
+        a: SHOW_PRICES
+          ? `${INTRO_PRICING ? `Mulai ${rupiah(start.introPrice!)} untuk paket ${start.short}, dengan harga perkenalan bagi 5 klien pertama.` : `Mulai ${rupiah(start.price!)} untuk paket ${start.short}.`} Rincian semua paket ada di ${link("halaman Paket")}.`
+          : "Tergantung paket yang Anda pilih: Start, Profil, Katalog, atau Custom. Setelah konsultasi gratis, kami kirim penawaran tertulis dengan harga yang jelas.",
+      },
+      {
+        q: "Berapa lama sampai website online?",
+        a: `${start.short} sekitar ${start.duration}, ${profil.short} ${profil.duration}, dan ${katalog.short} ${katalog.duration}. Waktunya dihitung sejak materi lengkap: logo, foto, dan info usaha.`,
+      },
+      {
+        q: "Apakah sudah termasuk domain dan hosting?",
+        a: "Ya, untuk tahun pertama. Alamat website (domain), tempat penyimpanan (hosting), dan tanda gembok keamanan (SSL) sudah termasuk. Biaya tahun berikutnya kami jelaskan sejak awal.",
+      },
+      {
+        q: "Apakah saya bisa mengubah isi website sendiri?",
+        a: "Bisa, di paket Katalog. Anda bisa ganti produk, harga, dan foto sendiri lewat HP. Untuk paket lain, perubahan setelah website online bisa kami kerjakan lewat paket perawatan bulanan.",
+      },
+      {
+        q: "Bagaimana sistem pembayarannya?",
+        a: "Dua kali bayar. Separuh (DP 50%) sebelum kami mulai, sisanya setelah website selesai dan Anda setujui.",
+      },
+      {
+        q: "Saya belum punya logo, foto, atau teks. Bisa?",
+        a: "Bisa. Kami bantu menyusun kata-kata untuk website Anda. Kalau belum punya logo, kami juga bisa buatkan sebagai layanan tambahan.",
+      },
+    ],
   },
-  {
-    // TODO: cek durasi saat LAYANAN.md final.
-    q: "Berapa lama sampai website online?",
-    a: "Start sekitar 3–5 hari kerja, Profil 7–14 hari kerja, dan Katalog 14–21 hari kerja. Waktunya dihitung sejak materi lengkap: logo, foto, dan info usaha.",
+  en: {
+    title: "Frequently asked questions",
+    faqs: [
+      {
+        q: "How much does a website cost?",
+        a: SHOW_PRICES
+          ? `${INTRO_PRICING ? `From ${rupiah(start.introPrice!, "en")} for the ${start.short} package, with an intro price for the first 5 clients.` : `From ${rupiah(start.price!, "en")} for the ${start.short} package.`} See every package on the ${link("Services page")}.`
+          : "It depends on the package you choose: Start, Profile, Catalog, or Custom. After a free consultation, we send you a written quote with a clear price.",
+      },
+      {
+        q: "How long until my website is live?",
+        a: `${start.short} takes about ${start.duration}, ${profil.short} ${profil.duration}, and ${katalog.short} ${katalog.duration}. The clock starts once we have all the materials: logo, photos, and business details.`,
+      },
+      {
+        q: "Are the domain and hosting included?",
+        a: "Yes, for the first year. Your website address (domain), storage (hosting), and the security padlock (SSL) are all included. We explain the following years' costs up front.",
+      },
+      {
+        q: "Can I change the website content myself?",
+        a: "Yes, with the Catalog package. You can change products, prices, and photos yourself from your phone. For the other packages, we can make changes after launch through a monthly maintenance plan.",
+      },
+      {
+        q: "How does payment work?",
+        a: "You pay in two parts. Half (a 50% deposit) before we start, and the rest once the website is done and you've approved it.",
+      },
+      {
+        q: "I don't have a logo, photos, or text yet. Is that okay?",
+        a: "Yes. We help you write the words for your website. If you don't have a logo yet, we can design one as an add-on service.",
+      },
+    ],
   },
-  {
-    q: "Apakah sudah termasuk domain dan hosting?",
-    a: "Ya, untuk tahun pertama. Alamat website (domain), tempat penyimpanan (hosting), dan tanda gembok keamanan (SSL) sudah termasuk. Biaya tahun berikutnya kami jelaskan sejak awal.",
-  },
-  {
-    q: "Apakah saya bisa mengubah isi website sendiri?",
-    a: "Bisa, di paket Katalog. Anda bisa ganti produk, harga, dan foto sendiri lewat HP. Untuk paket lain, perubahan setelah website online bisa kami kerjakan lewat paket perawatan bulanan.",
-  },
-  {
-    q: "Bagaimana sistem pembayarannya?",
-    a: "Dua kali bayar. Separuh (DP 50%) sebelum kami mulai, sisanya setelah website selesai dan Anda setujui.",
-  },
-  {
-    q: "Saya belum punya logo, foto, atau teks. Bisa?",
-    a: "Bisa. Kami bantu menyusun kata-kata untuk website Anda. Kalau belum punya logo, kami juga bisa buatkan sebagai layanan tambahan.",
-  },
-];
+}[lang];
+const homeFaqs = t.faqs;
 
 const { items: faqs = homeFaqs } = Astro.props;
 ---
 
 <section data-wa-hide class="mx-auto max-w-3xl px-4 py-20 md:py-32">
   <p class="font-semibold text-violet">FAQ</p>
-  <h2 class="mt-3 text-3xl font-bold md:text-5xl">Pertanyaan yang sering ditanyakan</h2>
+  <h2 class="mt-3 text-3xl font-bold md:text-5xl">{t.title}</h2>
 
   <div class="mt-12 divide-y divide-ink/15 border-y border-ink/15">
     {faqs.map((f) => (

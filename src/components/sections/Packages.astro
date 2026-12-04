@@ -2,17 +2,61 @@
 import Button from "../layout/Button.astro";
 import ScrollReveal from "../react/ScrollReveal";
 import { waLink } from "../../config";
-import { packages, fixedPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../../data/packages";
+import { getPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../../data/packages";
+import { getLang, href } from "../../i18n";
 
+const lang = getLang(Astro.currentLocale);
+const { packages, fixedPackages } = getPackages(lang);
 const custom = packages.find((p) => p.id === "custom")!;
-const askPrice = (name: string) => waLink(`Halo Revize, saya mau tanya harga paket ${name}.`);
+const t = {
+  id: {
+    label: "Layanan",
+    title: "Pilih paket website yang pas untuk usaha Anda",
+    recommended: "Rekomendasi kami",
+    fit: "Cocok untuk",
+    intro: (normal: string) => `Harga perkenalan untuk 5 klien pertama. Harga normal ${normal}.`,
+    done: (d: string, r: number) => `Selesai ${d} · ${r}x revisi`,
+    pick: "Pilih paket ini",
+    ask: "Tanya harga paket ini",
+    waAsk: (n: string) => `Halo Revize, saya mau tanya harga paket ${n}.`,
+    waOrder: (n: string) => `Halo Revize, saya mau pesan paket ${n} untuk usaha saya.`,
+    bigger: "Untuk kebutuhan lebih besar",
+    quote: "Sesuai kebutuhan",
+    quoteNote: "Harga dan jadwal kami tulis dalam penawaran setelah konsultasi gratis.",
+    waCustom: (n: string) => `Halo Revize, saya butuh website dengan fitur khusus (paket ${n}).`,
+    tell: "Ceritakan kebutuhan Anda",
+    compare: "Bandingkan isi semua paket",
+    compareNote: (names: string) => `Lihat beda ${names} dalam satu tabel.`,
+  },
+  en: {
+    label: "Services",
+    title: "Pick the right website package for your business",
+    recommended: "Our pick",
+    fit: "Great for",
+    intro: (normal: string) => `Intro price for the first 5 clients. Regular price ${normal}.`,
+    done: (d: string, r: number) => `Ready in ${d} · ${r} revisions`,
+    pick: "Choose this package",
+    ask: "Ask about this price",
+    waAsk: (n: string) => `Hi Revize, I'd like to ask about the price of the ${n} package.`,
+    waOrder: (n: string) => `Hi Revize, I'd like to order the ${n} package for my business.`,
+    bigger: "For bigger needs",
+    quote: "Based on your needs",
+    quoteNote: "We put the price and schedule in a written quote after a free consultation.",
+    waCustom: (n: string) => `Hi Revize, I need a website with special features (${n} package).`,
+    tell: "Tell us what you need",
+    compare: "Compare all packages",
+    compareNote: (names: string) => `See how ${names} differ, in one table.`,
+  },
+}[lang];
+const names = new Intl.ListFormat(lang, { type: "conjunction" }).format(fixedPackages.map((p) => p.short));
+const askPrice = (name: string) => waLink(t.waAsk(name));
 const check = "M5 12.5l4.5 4.5L19 7.5";
 ---
 
 <section id="paket" data-wa-hide class="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 md:px-8 md:py-32">
-  <p class="font-semibold text-violet">Layanan</p>
+  <p class="font-semibold text-violet">{t.label}</p>
   <ScrollReveal client:visible mode="enter" enableBlur={false} containerClassName="mt-3 max-w-3xl">
-    Pilih paket website yang pas untuk usaha Anda
+    {t.title}
   </ScrollReveal>
 
   <ul data-reveal class="mt-12 grid gap-5 lg:grid-cols-3">
@@ -24,18 +68,18 @@ const check = "M5 12.5l4.5 4.5L19 7.5";
         ]}
       >
         {p.recommended && (
-          <p class="mb-4 self-start rounded-full bg-lime px-4 py-1.5 text-sm font-semibold text-ink">Rekomendasi kami</p>
+          <p class="mb-4 self-start rounded-full bg-lime px-4 py-1.5 text-sm font-semibold text-ink">{t.recommended}</p>
         )}
         <h3 class="text-2xl font-bold">{p.name}</h3>
         <p class:list={["mt-3", p.recommended ? "text-cream/90" : "text-ink/80"]}>{p.body}</p>
-        <p class="mt-3 text-sm font-semibold">Cocok untuk: {p.fit}</p>
+        <p class="mt-3 text-sm font-semibold">{t.fit}: {p.fit}</p>
 
         {SHOW_PRICES && (
           <div class="mt-6">
-            <p class="font-display text-3xl font-bold">{rupiah(INTRO_PRICING ? p.introPrice! : p.price!)}</p>
+            <p class="font-display text-3xl font-bold">{rupiah(INTRO_PRICING ? p.introPrice! : p.price!, lang)}</p>
             {INTRO_PRICING && (
               <p class:list={["mt-2 text-sm", p.recommended ? "text-cream/90" : "text-ink/80"]}>
-                Harga perkenalan untuk 5 klien pertama. Harga normal {rupiah(p.price!)}.
+                {t.intro(rupiah(p.price!, lang))}
               </p>
             )}
           </div>
@@ -53,14 +97,14 @@ const check = "M5 12.5l4.5 4.5L19 7.5";
         </ul>
 
         <div class="mt-auto pt-8">
-          <p class="text-sm font-semibold">Selesai {p.duration} · {p.revisions}x revisi</p>
+          <p class="text-sm font-semibold">{t.done(p.duration, p.revisions!)}</p>
           <Button
-            href={SHOW_PRICES ? waLink(`Halo Revize, saya mau pesan paket ${p.name} untuk usaha saya.`) : askPrice(p.name)}
+            href={SHOW_PRICES ? waLink(t.waOrder(p.name)) : askPrice(p.name)}
             target="_blank"
             rel="noopener"
             class="mt-4 min-h-12 w-full"
           >
-            {SHOW_PRICES ? "Pilih paket ini" : "Tanya harga paket ini"}<span class="sr-only">: {p.name}</span>
+            {SHOW_PRICES ? t.pick : t.ask}<span class="sr-only">: {p.name}</span>
           </Button>
         </div>
       </li>
@@ -86,10 +130,10 @@ const check = "M5 12.5l4.5 4.5L19 7.5";
       </svg>
 
       <div>
-        <p class="inline-flex rounded-full bg-lime px-4 py-1.5 text-sm font-semibold text-ink">Untuk kebutuhan lebih besar</p>
+        <p class="inline-flex rounded-full bg-lime px-4 py-1.5 text-sm font-semibold text-ink">{t.bigger}</p>
         <h3 class="mt-5 text-3xl font-bold md:text-5xl">{custom.name}</h3>
         <p class="mt-4 max-w-2xl text-lg text-cream/90">{custom.body}</p>
-        <p class="mt-3 text-sm font-semibold">Cocok untuk: {custom.fit}</p>
+        <p class="mt-3 text-sm font-semibold">{t.fit}: {custom.fit}</p>
         <ul class="mt-8 grid gap-3 sm:grid-cols-2">
           {custom.features.map((f) => (
             <li class="flex gap-3">
@@ -105,24 +149,24 @@ const check = "M5 12.5l4.5 4.5L19 7.5";
       <div data-price class="rounded-[1.5rem] border border-cream/15 bg-ink/80 p-6">
         {SHOW_PRICES && (
           <>
-            <p class="font-display text-3xl font-bold">Sesuai kebutuhan</p>
-            <p class="mt-2 text-sm text-cream/80">Harga dan jadwal kami tulis dalam penawaran setelah konsultasi gratis.</p>
+            <p class="font-display text-3xl font-bold">{t.quote}</p>
+            <p class="mt-2 text-sm text-cream/80">{t.quoteNote}</p>
           </>
         )}
         <Button
-          href={SHOW_PRICES ? waLink(`Halo Revize, saya butuh website dengan fitur khusus (paket ${custom.name}).`) : askPrice(custom.name)}
+          href={SHOW_PRICES ? waLink(t.waCustom(custom.name)) : askPrice(custom.name)}
           target="_blank"
           rel="noopener"
           class="mt-6 min-h-12 w-full"
         >
-          {SHOW_PRICES ? "Ceritakan kebutuhan Anda" : <>Tanya harga paket ini<span class="sr-only">: {custom.name}</span></>}
+          {SHOW_PRICES ? t.tell : <>{t.ask}<span class="sr-only">: {custom.name}</span></>}
         </Button>
       </div>
     </div>
   </div>
 
   <a
-    href="/layanan#bandingkan"
+    href={href(lang, "/layanan#bandingkan")}
     class="group mt-5 flex flex-col gap-5 rounded-[2rem] border-2 border-violet p-6 text-violet sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-8 hover:bg-violet hover:text-cream focus-visible:bg-violet focus-visible:text-cream motion-safe:transition-colors"
   >
     <span class="flex items-center gap-5">
@@ -133,8 +177,8 @@ const check = "M5 12.5l4.5 4.5L19 7.5";
         </svg>
       </span>
       <span>
-        <span class="block font-display text-xl font-bold md:text-2xl">Bandingkan isi semua paket</span>
-        <span class="mt-1 block text-ink/80 group-hover:text-cream/90 group-focus-visible:text-cream/90">Lihat beda Start, Profil, dan Katalog dalam satu tabel.</span>
+        <span class="block font-display text-xl font-bold md:text-2xl">{t.compare}</span>
+        <span class="mt-1 block text-ink/80 group-hover:text-cream/90 group-focus-visible:text-cream/90">{t.compareNote(names)}</span>
       </span>
     </span>
     <span class="inline-flex size-14 shrink-0 items-center justify-center self-end rounded-full bg-lime text-ink sm:self-auto" aria-hidden="true">

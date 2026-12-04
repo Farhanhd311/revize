@@ -1,16 +1,47 @@
 ---
-import { comparison, fixedPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../../data/packages";
+import { getPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../../data/packages";
+import { getLang } from "../../i18n";
+
+const lang = getLang(Astro.currentLocale);
+const { comparison, fixedPackages } = getPackages(lang);
+const names = new Intl.ListFormat(lang, { type: "conjunction" }).format(fixedPackages.map((p) => p.short));
+const t = {
+  id: {
+    label: "Perbandingan",
+    title: "Bandingkan isi setiap paket",
+    swipe: "Geser tabel ke samping untuk melihat semua paket.",
+    caption: `Perbandingan isi paket ${names}`,
+    col: "Isi paket",
+    recommended: "Rekomendasi kami",
+    yes: "Ya",
+    no: "Tidak termasuk",
+    price: INTRO_PRICING ? "Harga perkenalan (5 klien pertama)" : "Harga",
+    note: "Satu revisi = satu kumpulan masukan yang dikirim sekaligus. Waktu pengerjaan dihitung sejak materi (logo, foto, info usaha) lengkap.",
+  },
+  en: {
+    label: "Comparison",
+    title: "Compare what each package includes",
+    swipe: "Swipe the table sideways to see every package.",
+    caption: `What the ${names} packages include`,
+    col: "Included",
+    recommended: "Our pick",
+    yes: "Yes",
+    no: "Not included",
+    price: INTRO_PRICING ? "Intro price (first 5 clients)" : "Price",
+    note: "One revision = one batch of feedback sent at once. Turnaround time starts once we have all the materials (logo, photos, business details).",
+  },
+}[lang];
 
 // Same main price as the package cards, so the table never contradicts them.
 const rows = SHOW_PRICES
-  ? [...comparison, { label: INTRO_PRICING ? "Harga perkenalan (5 klien pertama)" : "Harga", values: fixedPackages.map((p) => rupiah(INTRO_PRICING ? p.introPrice! : p.price!)) }]
+  ? [...comparison, { label: t.price, values: fixedPackages.map((p) => rupiah(INTRO_PRICING ? p.introPrice! : p.price!, lang)) }]
   : comparison;
 ---
 
 <section id="bandingkan" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 md:px-8 md:py-24">
-  <p class="font-semibold text-violet">Perbandingan</p>
-  <h2 id="compare-title" class="mt-3 max-w-3xl text-3xl font-bold md:text-5xl">Bandingkan isi setiap paket</h2>
-  <p class="mt-4 text-ink/80 md:hidden">Geser tabel ke samping untuk melihat semua paket.</p>
+  <p class="font-semibold text-violet">{t.label}</p>
+  <h2 id="compare-title" class="mt-3 max-w-3xl text-3xl font-bold md:text-5xl">{t.title}</h2>
+  <p class="mt-4 text-ink/80 md:hidden">{t.swipe}</p>
 
   <!-- One real table for every width: horizontal scroll on phones, first column stays put. Focusable so keyboards can scroll it.
        `relative` makes the scroller clip the absolutely positioned sr-only labels; without it they widen the page. -->
@@ -24,14 +55,14 @@ const rows = SHOW_PRICES
   <!-- overscroll-y-auto!: lenis.css sets overscroll-behavior: contain on [data-lenis-prevent-*] in both axes,
        which traps vertical swipes on the table on phones. Only the horizontal axis should be contained. -->
     <table class="w-full min-w-[40rem] table-fixed border-collapse text-left">
-      <caption class="sr-only">Perbandingan isi paket Start, Profil, dan Katalog</caption>
+      <caption class="sr-only">{t.caption}</caption>
       <thead>
         <tr>
-          <th scope="col" class="sticky left-0 w-40 bg-cream p-4 align-bottom text-sm font-semibold text-ink/70 md:w-52 lg:w-72">Isi paket</th>
+          <th scope="col" class="sticky left-0 w-40 bg-cream p-4 align-bottom text-sm font-semibold text-ink/70 md:w-52 lg:w-72">{t.col}</th>
           {fixedPackages.map((p) => (
             <th scope="col" class="p-4 align-bottom">
               {p.recommended && (
-                <span class="mb-2 inline-flex rounded-full bg-lime px-3 py-1 text-xs font-semibold text-ink">Rekomendasi kami</span>
+                <span class="mb-2 inline-flex rounded-full bg-lime px-3 py-1 text-xs font-semibold text-ink">{t.recommended}</span>
               )}
               <span class="block font-display text-lg font-bold">{p.short}</span>
             </th>
@@ -47,10 +78,10 @@ const rows = SHOW_PRICES
                 {v === true ? (
                   <span class="inline-flex size-7 items-center justify-center rounded-full bg-lime text-ink">
                     <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                    <span class="sr-only">Ya</span>
+                    <span class="sr-only">{t.yes}</span>
                   </span>
                 ) : v === false ? (
-                  <><span aria-hidden="true" class="text-ink/40">—</span><span class="sr-only">Tidak termasuk</span></>
+                  <><span aria-hidden="true" class="text-ink/40">—</span><span class="sr-only">{t.no}</span></>
                 ) : (
                   v
                 )}
@@ -63,6 +94,6 @@ const rows = SHOW_PRICES
   </div>
 
   <p class="mt-6 max-w-3xl text-ink/80">
-    Satu revisi = satu kumpulan masukan yang dikirim sekaligus. Waktu pengerjaan dihitung sejak materi (logo, foto, info usaha) lengkap.
+    {t.note}
   </p>
 </section>

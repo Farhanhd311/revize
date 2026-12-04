@@ -4,14 +4,14 @@ export const site = {
   email: "revizecre@gmail.com",
   instagram: "revize.cre",
   tiktok: "revize.cre",
-  area: "Seluruh Indonesia (online)", // TODO: area layanan final
+  area: { id: "Seluruh Indonesia (online)", en: "All of Indonesia (online)" }, // TODO: area layanan final
 };
 
 export const nav = [
-  { label: "Beranda", href: "/" },
-  { label: "Layanan", href: "/layanan" },
-  // TODO: tambahkan lagi { label: "Portofolio", href: "/portofolio" } setelah ada contoh website dan halaman daftarnya
-  { label: "Tentang", href: "/tentang" },
+  { label: { id: "Beranda", en: "Home" }, href: "/" },
+  { label: { id: "Layanan", en: "Services" }, href: "/layanan" },
+  // TODO: tambahkan lagi { label: { id: "Portofolio", en: "Portfolio" }, href: "/portofolio" } setelah ada contoh website dan halaman daftarnya
+  { label: { id: "Tentang", en: "About" }, href: "/tentang" },
 ];
 
 export const waLink = (message: string) =>
