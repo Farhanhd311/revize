@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"a"> {
-  variant?: "lime" | "outline" | "ink";
+  variant?: "lime" | "outline" | "ink" | "pink";
 }
 
 const { variant = "lime", class: className, ...attrs } = Astro.props;
@@ -11,6 +11,7 @@ const variants = {
   lime: "bg-lime text-ink hover:bg-ink hover:text-lime",
   outline: "border-2 border-current hover:bg-plum hover:border-plum hover:text-cream",
   ink: "bg-ink text-cream hover:bg-plum", // for lime backgrounds
+  pink: "bg-pink text-ink hover:bg-cream", // greeting card only
 };
 ---
 

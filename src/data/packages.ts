@@ -145,6 +145,7 @@ const packages: Package[] = [
         "Akun member untuk pelanggan",
         "Dua bahasa",
         "Terhubung dengan sistem yang sudah Anda pakai",
+        "Joki project website kuliah",
       ],
       en: [
         "Online appointment booking",
@@ -152,6 +153,40 @@ const packages: Package[] = [
         "Member accounts for customers",
         "Two languages",
         "Connected to the systems you already use",
+        "College website projects",
+      ],
+    },
+  },
+  {
+    // Personal package, not for businesses: own card, kept out of the comparison table.
+    // TODO: konfirmasi isi fitur, lama pengerjaan, jatah revisi, dan berapa lama link aktif.
+    id: "ucapan",
+    name: { id: "Website Ucapan", en: "Greeting Website" },
+    short: { id: "Ucapan", en: "Greeting" },
+    body: {
+      id: "Kejutan manis dalam bentuk website untuk orang tersayang. Isinya ucapan, foto kenangan, dan lagu favorit kalian.",
+      en: "A sweet surprise for someone you love, in the form of a website. Filled with your message, favorite photos, and your song.",
+    },
+    fit: { id: "ulang tahun, anniversary, wisuda, hari ibu", en: "birthdays, anniversaries, graduations, Mother's Day" },
+    icon: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
+    introPrice: 99_000, // promo price; price is shown struck through
+    price: 149_000,
+    duration: { id: "1–2 hari", en: "1–2 days" },
+    revisions: 1,
+    features: {
+      id: [
+        "Halaman ucapan dengan nama dan foto orang tersayang",
+        "Galeri foto kenangan kalian",
+        "Musik latar lagu pilihan Anda",
+        "Hitung mundur ke hari spesialnya",
+        "Link pribadi, tinggal kirim lewat WhatsApp",
+      ],
+      en: [
+        "A message page with your loved one's name and photo",
+        "A gallery of your favorite memories",
+        "Background music with a song you choose",
+        "A countdown to their special day",
+        "A private link, ready to send over WhatsApp",
       ],
     },
   },

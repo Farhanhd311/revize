@@ -135,8 +135,6 @@ const t = {
   },
 }[lang];
 
-const w = site.whatsapp; // 6285213252639 -> +62 852-1325-2639; non-breaking hyphens so it only wraps after "+62"
-const waDisplay = `+${w.slice(0, 2)} ${w.slice(2, 5)}‑${w.slice(5, 9)}‑${w.slice(9)}`;
 const arrow = "M7 17L17 7M9 7h8v8";
 
 // TODO: isi foto, nama, dan peran pemilik/tim (PRD 6.4). Section tim tampil otomatis setelah diisi.
@@ -273,7 +271,7 @@ const team: { name: string; role: string }[] = [];
         </span>
         <span>
           <span class="block font-semibold">WhatsApp</span>
-          <span class="mt-2 block font-display text-3xl font-bold md:text-5xl">{waDisplay}</span>
+          <span class="mt-2 block font-display text-3xl font-bold md:text-5xl">Revize Creative</span>
           <span class="mt-4 block max-w-md text-lg">{t.waBody}</span>
         </span>
       </a>

@@ -154,7 +154,16 @@ Untuk usaha dengan banyak produk (kuliner, fashion, katering, toko). Pembeli mem
 
 ### Revize Custom (sesuai kebutuhan)
 
-Untuk kebutuhan di luar paket: sistem booking/reservasi, pembayaran online (payment gateway), keranjang belanja dan ongkir, area member, multi-bahasa, atau integrasi dengan sistem yang sudah ada. Harga dan jadwal diberikan dalam penawaran tertulis setelah konsultasi.
+Untuk kebutuhan di luar paket: sistem booking/reservasi, pembayaran online (payment gateway), keranjang belanja dan ongkir, area member, multi-bahasa, integrasi dengan sistem yang sudah ada, atau joki project website kuliah. Harga dan jadwal diberikan dalam penawaran tertulis setelah konsultasi.
+
+### Website Ucapan (Rp 99.000 harga promo, normal Rp 149.000)
+
+Paket personal, bukan untuk usaha: kado berupa website untuk orang tersayang. Bisa untuk ulang tahun, anniversary, wisuda, hari ibu, dan momen lain. Tidak masuk tabel perbandingan.
+
+- Halaman ucapan dengan nama dan foto, galeri foto kenangan, musik latar, hitung mundur ke hari spesialnya
+- Link pribadi yang tinggal dikirim lewat WhatsApp
+- 1x revisi, jadi dalam 1–2 hari
+- TODO: konfirmasi isi fitur, lama pengerjaan, jatah revisi, dan berapa lama link aktif
 
 ## Perbandingan fitur
 

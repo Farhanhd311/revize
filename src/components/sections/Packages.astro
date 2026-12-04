@@ -8,6 +8,9 @@ import { getLang, href } from "../../i18n";
 const lang = getLang(Astro.currentLocale);
 const { packages, fixedPackages } = getPackages(lang);
 const custom = packages.find((p) => p.id === "custom")!;
+const ucapan = packages.find((p) => p.id === "ucapan")!;
+const save = Math.round((1 - ucapan.introPrice! / ucapan.price!) * 100);
+const sparkle = "M12 2c.6 4.8 2.2 6.4 7 7-4.8.6-6.4 2.2-7 7-.6-4.8-2.2-6.4-7-7 4.8-.6 6.4-2.2 7-7z";
 const t = {
   id: {
     label: "Layanan",
@@ -27,6 +30,13 @@ const t = {
     tell: "Ceritakan kebutuhan Anda",
     compare: "Bandingkan isi semua paket",
     compareNote: (names: string) => `Lihat beda ${names} dalam satu tabel.`,
+    gift: "Kado spesial",
+    normal: "Harga normal",
+    promo: "Harga promo",
+    save: (n: number) => `Hemat ${n}%`,
+    giftDone: (d: string, r: number) => `Jadi dalam ${d} · ${r}x revisi`,
+    waGift: (n: string) => `Halo Revize, saya mau pesan ${n} untuk orang tersayang.`,
+    order: "Pesan sekarang",
   },
   en: {
     label: "Services",
@@ -46,6 +56,13 @@ const t = {
     tell: "Tell us what you need",
     compare: "Compare all packages",
     compareNote: (names: string) => `See how ${names} differ, in one table.`,
+    gift: "Special gift",
+    normal: "Regular price",
+    promo: "Promo price",
+    save: (n: number) => `Save ${n}%`,
+    giftDone: (d: string, r: number) => `Ready in ${d} · ${r} revision${r > 1 ? "s" : ""}`,
+    waGift: (n: string) => `Hi Revize, I'd like to order a ${n} for someone special.`,
+    order: "Order now",
   },
 }[lang];
 const names = new Intl.ListFormat(lang, { type: "conjunction" }).format(fixedPackages.map((p) => p.short));
@@ -165,6 +182,69 @@ const check = "M5 12.5l4.5 4.5L19 7.5";
     </div>
   </div>
 
+  <!-- Personal greeting package: not for businesses, so it gets its own pink-and-purple card -->
+  <div data-reveal>
+    <div class="relative isolate mt-5 grid gap-10 overflow-hidden rounded-[2rem] bg-pink p-6 text-ink md:p-12 lg:grid-cols-[1fr_20rem] lg:items-center">
+      <!-- Cute decorations, all decorative: polka dots, a big heart, floating hearts and twinkling sparkles -->
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="absolute inset-0 bg-[radial-gradient(var(--color-cream)_1.5px,transparent_1.5px)] bg-size-[22px_22px] opacity-50"></div>
+        <svg class="absolute -right-12 -bottom-16 size-72 rotate-12 text-violet/20 md:size-96" viewBox="0 0 24 24" fill="currentColor"><path d={ucapan.icon} /></svg>
+        <svg class="greet-float absolute top-6 right-6 size-10 -rotate-12 text-violet md:top-10 md:right-10 md:size-14" viewBox="0 0 24 24" fill="currentColor"><path d={ucapan.icon} /></svg>
+        <svg class="greet-float absolute top-24 right-24 size-6 rotate-12 text-cream [animation-delay:-1.4s] max-lg:hidden" viewBox="0 0 24 24" fill="currentColor"><path d={ucapan.icon} /></svg>
+        <svg class="greet-float absolute bottom-8 left-[46%] size-8 -rotate-6 text-plum/50 [animation-delay:-2.6s] max-lg:hidden" viewBox="0 0 24 24" fill="currentColor"><path d={ucapan.icon} /></svg>
+        <svg class="greet-twinkle absolute top-5 left-[52%] size-7 text-cream max-md:hidden" viewBox="0 0 24 24" fill="currentColor"><path d={sparkle} /></svg>
+        <svg class="greet-twinkle absolute right-[22rem] bottom-14 size-5 text-violet [animation-delay:-0.8s] max-lg:hidden" viewBox="0 0 24 24" fill="currentColor"><path d={sparkle} /></svg>
+        <svg class="greet-twinkle absolute top-20 right-4 size-5 text-cream [animation-delay:-1.6s] lg:hidden" viewBox="0 0 24 24" fill="currentColor"><path d={sparkle} /></svg>
+      </div>
+
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-violet px-4 py-1.5 text-sm font-semibold text-cream">
+          <svg viewBox="0 0 24 24" class="size-4 text-pink" fill="currentColor" aria-hidden="true"><path d={ucapan.icon} /></svg>
+          {t.gift}
+        </p>
+        <h3 class="mt-5 text-3xl font-bold md:text-5xl">{ucapan.name}</h3>
+        <p class="mt-4 max-w-2xl text-lg">{ucapan.body}</p>
+        <p class="mt-3 text-sm font-semibold">{t.fit}: {ucapan.fit}</p>
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+          {ucapan.features.map((f) => (
+            <li class="flex gap-3">
+              <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-violet text-pink" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="size-3.5" fill="currentColor"><path d={ucapan.icon} /></svg>
+              </span>
+              {f}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="relative rounded-[1.5rem] bg-violet p-6 text-cream shadow-[0_10px_0_var(--color-plum)]">
+        {SHOW_PRICES && (
+          <>
+            <!-- Tilted "sticker" with the discount -->
+            <p class="absolute -top-4 -right-2 rotate-6 rounded-full bg-pink px-3 py-1.5 text-sm font-bold text-ink ring-4 ring-violet">{t.save(save)}</p>
+            <p class="text-lg font-semibold text-cream/80">
+              <span class="sr-only">{t.normal}: </span><del>{rupiah(ucapan.price!, lang)}</del>
+            </p>
+            <p class="mt-1 font-display text-4xl font-bold">
+              <span class="sr-only">{t.promo}: </span>{rupiah(ucapan.introPrice!, lang)}
+            </p>
+          </>
+        )}
+        <p class:list={["text-sm font-semibold", SHOW_PRICES && "mt-4"]}>{t.giftDone(ucapan.duration, ucapan.revisions!)}</p>
+        <Button
+          variant="pink"
+          href={SHOW_PRICES ? waLink(t.waGift(ucapan.name)) : askPrice(ucapan.name)}
+          target="_blank"
+          rel="noopener"
+          class="mt-6 min-h-12 w-full gap-2"
+        >
+          {SHOW_PRICES ? t.order : t.ask}<span class="sr-only">: {ucapan.name}</span>
+          <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d={ucapan.icon} /></svg>
+        </Button>
+      </div>
+    </div>
+  </div>
+
   <a
     href={href(lang, "/layanan#bandingkan")}
     class="group mt-5 flex flex-col gap-5 rounded-[2rem] border-2 border-violet p-6 text-violet sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-8 hover:bg-violet hover:text-cream focus-visible:bg-violet focus-visible:text-cream motion-safe:transition-colors"
@@ -188,6 +268,29 @@ const check = "M5 12.5l4.5 4.5L19 7.5";
     </span>
   </a>
 </section>
+
+<style>
+  /* Greeting card: gentle bob for hearts, twinkle for sparkles. Transform/opacity only, off for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .greet-float {
+      animation: greet-float 3.6s ease-in-out infinite;
+    }
+    .greet-twinkle {
+      animation: greet-twinkle 2.4s ease-in-out infinite;
+    }
+  }
+  @keyframes greet-float {
+    50% {
+      translate: 0 -10px;
+    }
+  }
+  @keyframes greet-twinkle {
+    50% {
+      scale: 0.5;
+      opacity: 0.4;
+    }
+  }
+</style>
 
 <script>
   import { gsap } from "gsap";

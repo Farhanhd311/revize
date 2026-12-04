@@ -7,6 +7,7 @@
   --color-plum:   #4B1590;   /* motif garis, hover, bayangan di atas violet */
   --color-ink:    #1F1F1F;   /* teks utama, section gelap */
   --color-cream:  #FBF4EE;   /* latar utama */
+  --color-pink:   #FF8AC8;   /* hanya untuk kartu Website Ucapan (permintaan pemilik) */
 
   --font-display: "Unbounded Variable", sans-serif;
   --font-sans:    "Manrope Variable", sans-serif;
