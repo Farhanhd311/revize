@@ -34,7 +34,7 @@ const packages: Package[] = [
       id: "Landing page (website satu halaman) ibarat brosur digital: pelanggan cukup scroll, lalu chat Anda di WhatsApp.",
       en: "A landing page (a one-page website) works like a digital brochure: customers just scroll, then chat with you on WhatsApp.",
     },
-    fit: { id: "bengkel, les privat, toko kue", en: "repair shops, private tutors, bakeries" },
+    fit: { id: "bisnis baru, promosi produk, atau event", en: "new businesses, product launches, or events" },
     icon: "M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z",
     introPrice: 1_000_000,
     price: 1_500_000,
@@ -44,7 +44,7 @@ const packages: Package[] = [
     features: {
       id: [
         "1 halaman panjang, pengunjung cukup scroll",
-        "Tampilan sesuai warna dan logo usaha Anda",
+        "Tampilan sesuai warna dan logo bisnis Anda",
         "Tombol chat WhatsApp dan peta lokasi",
         "Alamat website sendiri selama 1 tahun",
         "Terdaftar di Google",
@@ -63,10 +63,10 @@ const packages: Package[] = [
     name: { id: "Revize Profil", en: "Revize Profile" },
     short: { id: "Profil", en: "Profile" },
     body: {
-      id: "Company profile (website beberapa halaman) ibarat ruang pamer, supaya usaha Anda terlihat resmi dan dipercaya.",
+      id: "Company profile (website beberapa halaman) ibarat ruang pamer, supaya bisnis Anda terlihat resmi dan dipercaya.",
       en: "A company profile (a multi-page website) works like a showroom, so your business looks established and trustworthy.",
     },
-    fit: { id: "katering, salon, jasa renovasi", en: "caterers, salons, renovation services" },
+    fit: { id: "bisnis jasa, perusahaan, dan brand yang ingin terlihat profesional", en: "service businesses, companies, and brands that want to look professional" },
     icon: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 9h18",
     introPrice: 2_500_000,
     price: 3_500_000,
@@ -101,7 +101,7 @@ const packages: Package[] = [
       id: "Katalog online ibarat etalase toko: semua produk tampil lengkap, pembeli tinggal pesan lewat WhatsApp.",
       en: "An online catalog works like a shop window: every product on display, and buyers order through WhatsApp.",
     },
-    fit: { id: "toko kue, butik, toko oleh-oleh", en: "bakeries, boutiques, souvenir shops" },
+    fit: { id: "bisnis dengan banyak produk, dari toko kecil sampai distributor", en: "businesses with many products, from small shops to distributors" },
     icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
     introPrice: 4_500_000,
     price: 6_000_000,
@@ -135,7 +135,7 @@ const packages: Package[] = [
       id: "Website dengan fitur khusus, misalnya pelanggan booking jadwal sendiri atau bayar langsung di website.",
       en: "A website with special features, such as customers booking their own appointments or paying right on the website.",
     },
-    fit: { id: "salon, klinik, tempat kursus", en: "salons, clinics, course centers" },
+    fit: { id: "bisnis yang butuh fitur khusus", en: "businesses that need special features" },
     icon: "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z",
     duration: { id: "Sesuai kebutuhan", en: "Depends on your needs" },
     features: {
@@ -205,7 +205,7 @@ const comparison: { label: L; values: (boolean | L)[] }[] = [
       { id: "Hingga 8 halaman + halaman produk", en: "Up to 8 pages + product pages" },
     ],
   },
-  { label: { id: "Desain khusus sesuai usaha Anda, dengan animasi", en: "Custom design for your business, with animation" }, values: [true, true, true] },
+  { label: { id: "Desain khusus sesuai bisnis Anda, dengan animasi", en: "Custom design for your business, with animation" }, values: [true, true, true] },
   { label: { id: "Tampil rapi di HP", en: "Looks great on phones" }, values: [true, true, true] },
   { label: { id: "Tombol WhatsApp dan peta lokasi", en: "WhatsApp button and location map" }, values: [true, true, true] },
   {
@@ -270,12 +270,12 @@ const addons: { name: L; note: L; price: number | L; from?: boolean; unit?: L }[
   },
   {
     name: { id: "Muncul di Google Maps", en: "Show up on Google Maps" },
-    note: { id: "Kami siapkan profil usaha Anda di Google Maps (Google Business Profile).", en: "We set up your business profile on Google Maps (Google Business Profile)." },
+    note: { id: "Kami siapkan profil bisnis Anda di Google Maps (Google Business Profile).", en: "We set up your business profile on Google Maps (Google Business Profile)." },
     price: 250_000,
   },
   {
-    name: { id: "Email dengan nama usaha", en: "Email with your business name" },
-    note: { id: "Contoh: halo@namausaha.com. Biaya langganan dibayar langsung ke penyedia.", en: "For example: hello@yourbusiness.com. The subscription is paid directly to the provider." },
+    name: { id: "Email dengan nama bisnis", en: "Email with your business name" },
+    note: { id: "Contoh: halo@namabisnis.com. Biaya langganan dibayar langsung ke penyedia.", en: "For example: hello@yourbusiness.com. The subscription is paid directly to the provider." },
     price: 250_000,
   },
   {
@@ -285,13 +285,13 @@ const addons: { name: L; note: L; price: number | L; from?: boolean; unit?: L }[
   },
   {
     name: { id: "Booking jadwal online", en: "Online appointment booking" },
-    note: { id: "Pelanggan pilih jadwal sendiri. Cocok untuk salon, klinik, dan kursus.", en: "Customers pick their own time slot. Great for salons, clinics, and courses." },
+    note: { id: "Pelanggan pilih jadwal sendiri. Cocok untuk bisnis yang melayani lewat jadwal.", en: "Customers pick their own time slot. Great for appointment-based businesses." },
     price: 2_500_000,
     from: true,
   },
   {
     name: { id: "Bayar langsung di website", en: "Payments on your website" },
-    note: { id: "Pelanggan bisa bayar online. Biaya per transaksi ditanggung pemilik usaha.", en: "Customers can pay online. Per-transaction fees are paid by the business owner." },
+    note: { id: "Pelanggan bisa bayar online. Biaya per transaksi ditanggung pemilik bisnis.", en: "Customers can pay online. Per-transaction fees are paid by the business owner." },
     price: 3_000_000,
     from: true,
   },
