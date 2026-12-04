@@ -13,7 +13,7 @@ export default defineConfig({
 
   // Indonesian keeps the unprefixed URLs (/layanan); English lives under /en (/en/layanan).
   i18n: {
-    defaultLocale: 'id',
+    defaultLocale: 'en',
     locales: ['id', 'en'],
     routing: { prefixDefaultLocale: false }
   },
