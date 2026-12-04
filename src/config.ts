@@ -8,10 +8,10 @@ export const site = {
 };
 
 export const nav = [
+  { label: "Beranda", href: "/" },
   { label: "Layanan", href: "/layanan" },
-  { label: "Portofolio", href: "/portofolio" },
+  // TODO: tambahkan lagi { label: "Portofolio", href: "/portofolio" } setelah ada contoh website dan halaman daftarnya
   { label: "Tentang", href: "/tentang" },
-  { label: "Kontak", href: "/kontak" },
 ];
 
 export const waLink = (message: string) =>

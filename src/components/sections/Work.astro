@@ -17,7 +17,7 @@ const projects = (await getCollection("portfolio", (p) => p.data.featured)).sort
     <ul
       data-track
       data-lenis-prevent-horizontal
-      class="relative flex snap-x snap-mandatory gap-3 overflow-x-auto px-[calc((100%-var(--slide))/2)] [--slide:88vw] [scrollbar-width:none] md:gap-4 md:[--slide:min(84vw,1400px)] [&::-webkit-scrollbar]:hidden"
+      class="relative flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-y-auto! px-[calc((100%-var(--slide))/2)] [--slide:88vw] [scrollbar-width:none] md:gap-4 md:[--slide:min(84vw,1400px)] [&::-webkit-scrollbar]:hidden"
     >
       {projects.map((p, i) => (
         <li

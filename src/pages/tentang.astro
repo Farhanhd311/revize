@@ -1,0 +1,368 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/layout/Button.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import ScrollReveal from "../components/react/ScrollReveal";
+import { site, waLink } from "../config";
+
+// The meaning behind the name; the same three words run in the home marquee.
+const steps = [
+  {
+    word: "Rethink",
+    id: "Pikirkan ulang",
+    body: "Kami mulai dengan memahami usaha Anda: siapa pelanggannya, apa yang sering mereka tanyakan, dan kenapa mereka memilih Anda.",
+    example: "Misalnya, katering yang sering ditanya menu dan harga. Menu itu kami jadikan bagian utama website.",
+  },
+  {
+    word: "Refine",
+    id: "Rapikan",
+    body: "Kami rapikan yang sudah Anda punya: logo, foto, warna, dan kata-kata. Hasilnya, usaha Anda terlihat konsisten dan dipercaya.",
+    example: "Misalnya, foto produk toko kue kami susun rapi, dengan warna yang senada dengan kemasannya.",
+  },
+  {
+    word: "Recreate",
+    id: "Wujudkan ulang",
+    body: "Semua itu kami wujudkan jadi website baru. Tampil rapi di HP dan lebih mudah ditemukan di Google.",
+    example: "Misalnya, salon yang selama ini hanya mengandalkan Instagram kini punya alamat website sendiri.",
+  },
+];
+
+const values = [
+  {
+    title: "Jujur soal biaya",
+    body: "Harga, jadwal, dan isi pekerjaan kami tulis sebelum mulai. Tidak ada biaya kejutan di tengah jalan.",
+    icon: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3",
+  },
+  {
+    title: "Dibuat khusus, bukan template",
+    body: "Setiap website kami rancang dari awal, sesuai warna dan karakter usaha Anda.",
+    icon: "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3",
+  },
+  {
+    title: "Bahasa yang mudah dipahami",
+    body: "Kami jelaskan tanpa istilah teknis. Anda cukup paham usaha Anda, sisanya kami bantu.",
+    icon: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
+  },
+];
+
+const w = site.whatsapp; // 6285213252639 -> +62 852-1325-2639; non-breaking hyphens so it only wraps after "+62"
+const waDisplay = `+${w.slice(0, 2)} ${w.slice(2, 5)}‑${w.slice(5, 9)}‑${w.slice(9)}`;
+const arrow = "M7 17L17 7M9 7h8v8";
+
+// TODO: isi foto, nama, dan peran pemilik/tim (PRD 6.4). Section tim tampil otomatis setelah diisi.
+const team: { name: string; role: string }[] = [];
+---
+
+<BaseLayout
+  title="Tentang Revize — Creative Agency untuk UMKM"
+  description="Revize adalah creative agency yang membuat website dan identitas brand untuk UMKM di seluruh Indonesia. Kenali cara kerja dan nilai kami."
+  headerTone="dark"
+>
+  <PageHero
+    label="Tentang Revize"
+    lead="Revize adalah creative agency yang membuat website dan identitas brand untuk UMKM. Kami bekerja online, untuk usaha di seluruh Indonesia."
+  >
+    Kami bantu usaha kecil <span class="text-lime">tampil besar</span> di internet.
+    <Fragment slot="actions">
+      <Button href={waLink("Halo Revize, saya mau kenalan dan tanya soal website untuk usaha saya.")} target="_blank" rel="noopener" class="min-h-14 w-full px-8 text-lg sm:w-auto">Konsultasi gratis</Button>
+      <Button variant="outline" href="#kontak" class="min-h-14 w-full px-8 text-lg sm:w-auto">Hubungi kami</Button>
+    </Fragment>
+  </PageHero>
+
+  <!-- Story -->
+  <section class="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-32">
+    <p class="font-semibold text-violet">Cerita kami</p>
+    <ScrollReveal client:visible enableBlur={false} containerClassName="mt-4 max-w-5xl">
+      Banyak usaha bagus belum terlihat di internet. Pelanggan mencarinya di Google, tapi yang muncul justru usaha lain.
+    </ScrollReveal>
+    <div class="mt-12 grid gap-6 text-lg text-ink/80 md:grid-cols-2 md:gap-12">
+      <!-- TODO: tambahkan cerita pendiri (kapan dan kenapa Revize dimulai) setelah ada dari pemilik. -->
+      <p>
+        Revize hadir untuk mengubah itu. Kami percaya katering rumahan, salon, bengkel, dan toko kue layak punya website yang sama rapinya dengan usaha besar.
+      </p>
+      <p>
+        Karena itu kami fokus ke UMKM. Paketnya jelas, bahasanya sederhana, dan prosesnya cukup lewat WhatsApp. Anda tetap fokus mengurus usaha, urusan website kami yang kerjakan.
+      </p>
+    </div>
+  </section>
+
+  <!-- Name meaning: on lg the word list stays pinned and lights up the step in view -->
+  <section class="bg-ink text-cream">
+    <div class="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-32 lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="font-semibold text-lime">Arti nama kami</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Revize berasal dari kata <em class="not-italic text-lime">revise</em>: memperbaiki.</h2>
+        <p class="mt-4 max-w-md text-lg text-cream/80">Kami memperbaikinya dalam tiga langkah.</p>
+        <div class="mt-10 hidden gap-6 lg:flex" aria-hidden="true">
+          <div class="w-1.5 overflow-hidden rounded-full bg-cream/15">
+            <div data-name-progress class="h-full origin-top rounded-full bg-lime"></div>
+          </div>
+          <ol data-name-words class="space-y-2">
+            {steps.map((s) => (
+              <li data-word class="font-display text-5xl font-bold xl:text-6xl motion-safe:transition-opacity motion-safe:duration-500">{s.word}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <ol data-name-steps class="mt-12 space-y-6 lg:mt-0 lg:space-y-0">
+        {steps.map((s, i) => (
+          <li data-step class="lg:flex lg:min-h-[70vh] lg:items-center">
+            <div class="rounded-[2rem] border border-cream/15 p-6 md:p-10">
+              <p class="font-display text-sm font-bold text-lime">0{i + 1}</p>
+              <h3 class="mt-3 text-3xl font-bold md:text-4xl">
+                {s.word} <span class="block text-lg font-semibold text-cream/80 md:text-xl">{s.id}</span>
+              </h3>
+              <p class="mt-5 text-lg">{s.body}</p>
+              <p class="mt-5 rounded-[1.5rem] bg-cream/10 p-5 text-cream/90">{s.example}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-32">
+    <p class="font-semibold text-violet">Nilai kerja kami</p>
+    <h2 class="mt-3 max-w-3xl text-3xl font-bold md:text-5xl">Tiga hal yang selalu kami pegang</h2>
+    <ul data-reveal class="mt-12 grid gap-5 md:grid-cols-3">
+      {values.map((v, i) => (
+        <li class="group relative isolate overflow-hidden rounded-[2rem] border border-ink/10 p-6 md:p-8 hover:border-violet hover:text-cream motion-safe:transition-colors motion-safe:duration-500">
+          <!-- Violet fill rises from the bottom on hover (transform only) -->
+          <span class="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-violet group-hover:scale-y-100 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out" aria-hidden="true"></span>
+          <div class="flex items-start justify-between">
+            <span class="inline-flex size-14 items-center justify-center rounded-full bg-lime text-ink group-hover:rotate-[-12deg] group-hover:scale-110 motion-safe:transition-transform motion-safe:duration-500" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={v.icon} /></svg>
+            </span>
+            <span class="font-display text-5xl font-bold text-ink/10 group-hover:text-cream/30 motion-safe:transition-colors motion-safe:duration-500" aria-hidden="true">0{i + 1}</span>
+          </div>
+          <h3 class="mt-8 text-2xl font-bold">{v.title}</h3>
+          <p class="mt-3 text-ink/80 group-hover:text-cream/90 motion-safe:transition-colors motion-safe:duration-500">{v.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {team.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 pb-20 md:px-8 md:pb-32">
+      <p class="font-semibold text-violet">Tim kami</p>
+      <h2 class="mt-3 text-3xl font-bold md:text-5xl">Orang di balik Revize</h2>
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {team.map((m) => (
+          <li class="rounded-[2rem] border border-ink/10 p-6">
+            <p class="text-xl font-bold">{m.name}</p>
+            <p class="mt-1 text-ink/80">{m.role}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- Contact: bento of social cards. Cards tilt toward the cursor (script below); everything works without it. -->
+  <section id="kontak" data-wa-hide class="mx-auto max-w-7xl scroll-mt-24 px-4 pb-20 md:px-8 md:pb-32">
+    <p class="font-semibold text-violet">Hubungi kami</p>
+    <h2 class="mt-3 max-w-3xl text-3xl font-bold md:text-5xl">Sapa kami di mana saja</h2>
+    <p class="mt-4 max-w-2xl text-lg text-ink/80">
+      Pilih yang paling nyaman untuk Anda. Area layanan: {site.area}, semua bisa lewat online.
+    </p>
+
+    <div class="mt-12 grid gap-5 [perspective:1200px] lg:grid-cols-3">
+      <!-- WhatsApp: the main channel, biggest card -->
+      <a
+        data-social
+        href={waLink("Halo Revize, saya mau tanya soal website untuk usaha saya.")}
+        target="_blank"
+        rel="noopener"
+        class="group relative isolate flex min-h-80 flex-col justify-between overflow-hidden rounded-[2rem] bg-lime p-6 text-ink md:p-10 lg:col-span-2 lg:row-span-2 lg:min-h-[32rem]"
+      >
+        <span data-social-spot class="pointer-events-none absolute top-0 left-0 -z-10 size-96 rounded-full bg-cream opacity-0 blur-3xl" aria-hidden="true"></span>
+        <svg data-social-glyph class="absolute -right-10 -bottom-10 -z-10 size-72 text-ink/10 md:size-96 motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-110 group-hover:-rotate-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6z" /><path d="M9 9.5c0 2.5 2.5 5 5 5l1.2-1.2-1.8-1-1 .8a4 4 0 0 1-1.9-1.9l.8-1-1-1.8z" />
+        </svg>
+        <span class="flex items-start justify-between gap-4">
+          <span class="inline-flex rounded-full bg-ink px-4 py-1.5 text-sm font-semibold text-cream">Paling cepat dibalas</span>
+          <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-ink text-lime motion-safe:transition-transform motion-safe:duration-500 group-hover:rotate-45" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d={arrow} /></svg>
+          </span>
+        </span>
+        <span>
+          <span class="block font-semibold">WhatsApp</span>
+          <span class="mt-2 block font-display text-3xl font-bold md:text-5xl">{waDisplay}</span>
+          <span class="mt-4 block max-w-md text-lg">Konsultasi gratis. Ceritakan usaha Anda, kami bantu pilih paket yang pas.</span>
+        </span>
+      </a>
+
+      <a
+        data-social
+        href={`https://instagram.com/${site.instagram}`}
+        target="_blank"
+        rel="noopener"
+        class="group relative isolate flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-violet p-6 text-cream md:p-8"
+      >
+        <span data-social-spot class="pointer-events-none absolute top-0 left-0 -z-10 size-72 rounded-full bg-cream opacity-0 blur-3xl" aria-hidden="true"></span>
+        <svg data-social-glyph class="absolute -right-8 -bottom-8 -z-10 size-48 text-plum motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-110 group-hover:rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+        </svg>
+        <span class="flex items-start justify-between gap-4">
+          <span class="font-semibold">Instagram</span>
+          <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-cream text-violet motion-safe:transition-transform motion-safe:duration-500 group-hover:rotate-45" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d={arrow} /></svg>
+          </span>
+        </span>
+        <span>
+          <span class="block font-display text-2xl font-bold md:text-3xl">@{site.instagram}</span>
+          <span class="mt-2 block text-cream/90">Lihat karya dan proses kerja kami.</span>
+        </span>
+      </a>
+
+      <a
+        data-social
+        href={`https://www.tiktok.com/@${site.tiktok}`}
+        target="_blank"
+        rel="noopener"
+        class="group relative isolate flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-6 text-cream md:p-8"
+      >
+        <span data-social-spot class="pointer-events-none absolute top-0 left-0 -z-10 size-72 rounded-full bg-violet opacity-0 blur-3xl" aria-hidden="true"></span>
+        <svg data-social-glyph class="absolute -right-6 -bottom-8 -z-10 size-48 text-cream/10 motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-110 group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.4 4.6 5 5" />
+        </svg>
+        <span class="flex items-start justify-between gap-4">
+          <span class="font-semibold">TikTok</span>
+          <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-lime text-ink motion-safe:transition-transform motion-safe:duration-500 group-hover:rotate-45" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d={arrow} /></svg>
+          </span>
+        </span>
+        <span>
+          <span class="block font-display text-2xl font-bold md:text-3xl">@{site.tiktok}</span>
+          <span class="mt-2 block text-cream/90">Tips website singkat untuk pemilik usaha.</span>
+        </span>
+      </a>
+
+      <!-- Email: a div, not a link, because it holds both the mailto link and the copy button -->
+      <div
+        data-social
+        class="group relative isolate flex flex-col gap-6 overflow-hidden rounded-[2rem] border-2 border-ink p-6 md:flex-row md:items-center md:justify-between md:p-8 lg:col-span-3"
+      >
+        <span data-social-spot class="pointer-events-none absolute top-0 left-0 -z-10 size-72 rounded-full bg-lime opacity-0 blur-3xl" aria-hidden="true"></span>
+        <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
+          <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-violet text-cream motion-safe:transition-transform motion-safe:duration-500 group-hover:-rotate-12" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M4 7l8 6 8-6" /></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="font-semibold">Email</p>
+            <a href={`mailto:${site.email}`} class="inline-flex min-h-11 items-center font-display text-lg font-bold break-all sm:text-xl md:text-3xl underline-offset-8 hover:text-violet hover:underline">{site.email}</a>
+          </div>
+        </div>
+        <button
+          type="button"
+          data-copy={site.email}
+          class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-6 font-semibold text-cream hover:bg-plum motion-safe:transition-colors"
+        >
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></svg>
+          <span data-copy-label>Salin email</span>
+        </button>
+        <p data-copy-status role="status" class="sr-only"></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Pinned word list (lg only): dim all words, light up the one whose step is in view,
+  // and fill the progress bar as the steps scroll by. Without JS every word stays fully visible.
+  gsap.matchMedia().add("(min-width: 1024px)", () => {
+    const words = document.querySelectorAll<HTMLElement>("[data-word]");
+    const steps = document.querySelectorAll("[data-step]");
+    words.forEach((w) => w.classList.add("opacity-25"));
+
+    steps.forEach((step, i) => {
+      ScrollTrigger.create({
+        trigger: step,
+        start: "top center",
+        end: "bottom center",
+        onToggle: (self) => words[i].classList.toggle("opacity-25", !self.isActive),
+      });
+    });
+
+    gsap.fromTo(
+      "[data-name-progress]",
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: "none",
+        scrollTrigger: { trigger: "[data-name-steps]", start: "top center", end: "bottom center", scrub: true },
+      },
+    );
+
+    // matchMedia reverts the tweens and triggers itself; only the classes need undoing
+    return () => words.forEach((w) => w.classList.remove("opacity-25"));
+  });
+
+  // Social cards: tilt toward the cursor, spotlight follows it, big glyph drifts with it.
+  // Mouse/trackpad only and no reduced motion; the cards are plain links otherwise.
+  gsap.matchMedia().add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+    const off: (() => void)[] = [];
+    for (const card of document.querySelectorAll<HTMLElement>("[data-social]")) {
+      const spot = card.querySelector("[data-social-spot]")!;
+      const glyph = card.querySelector("[data-social-glyph]");
+      const half = spot.getBoundingClientRect().width / 2;
+      const max = card.offsetWidth > 600 ? 3 : 8; // wide cards tilt less, or they look wobbly
+      const to = (target: Element, prop: string) => gsap.quickTo(target, prop, { duration: 0.6, ease: "power3.out" });
+      const [rx, ry, sx, sy] = [to(card, "rotationX"), to(card, "rotationY"), to(spot, "x"), to(spot, "y")];
+      const [gx, gy] = glyph ? [to(glyph, "x"), to(glyph, "y")] : [];
+
+      const move = (e: PointerEvent) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        rx(-py * max);
+        ry(px * max);
+        sx(e.clientX - r.left - half);
+        sy(e.clientY - r.top - half);
+        gx?.(px * 40);
+        gy?.(py * 40);
+      };
+      const enter = (e: PointerEvent) => {
+        const r = card.getBoundingClientRect();
+        gsap.set(spot, { x: e.clientX - r.left - half, y: e.clientY - r.top - half });
+        gsap.to(spot, { opacity: 0.5, duration: 0.5 });
+        gsap.to(card, { y: -6, duration: 0.5, ease: "power3.out" });
+      };
+      const leave = () => {
+        rx(0); ry(0); gx?.(0); gy?.(0);
+        gsap.to(spot, { opacity: 0, duration: 0.5 });
+        gsap.to(card, { y: 0, duration: 0.5, ease: "power3.out" });
+      };
+      card.addEventListener("pointerenter", enter);
+      card.addEventListener("pointermove", move);
+      card.addEventListener("pointerleave", leave);
+      off.push(() => {
+        card.removeEventListener("pointerenter", enter);
+        card.removeEventListener("pointermove", move);
+        card.removeEventListener("pointerleave", leave);
+      });
+    }
+    return () => off.forEach((f) => f());
+  });
+
+  // Copy email, with a visible label change and a screen-reader announcement
+  const copy = document.querySelector<HTMLButtonElement>("[data-copy]");
+  copy?.addEventListener("click", async () => {
+    const label = copy.querySelector("[data-copy-label]")!;
+    const status = document.querySelector("[data-copy-status]")!;
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copy!);
+      label.textContent = status.textContent = "Email tersalin!";
+    } catch {
+      label.textContent = "Gagal menyalin";
+      status.textContent = `Gagal menyalin. Alamat email: ${copy.dataset.copy}`;
+    }
+    setTimeout(() => (label.textContent = "Salin email"), 2000);
+  });
+</script>

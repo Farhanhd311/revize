@@ -11,6 +11,8 @@ interface Props {
 
 const { tone = "light" } = Astro.props;
 const path = Astro.url.pathname;
+// "/" would prefix-match every page, so the home link needs an exact match
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 const cta = waLink("Halo Revize, saya mau konsultasi gratis soal website untuk usaha saya.");
 ---
 
@@ -38,14 +40,17 @@ const cta = waLink("Halo Revize, saya mau konsultasi gratis soal website untuk u
     </a>
 
     <nav aria-label="Menu utama" class="hidden md:block">
-      <ul class="flex items-center gap-8">
+      <ul class="flex items-center gap-1 lg:gap-3">
         {nav.map((item) => (
           <li>
             <a
               href={item.href}
-              aria-current={path.startsWith(item.href) ? "page" : undefined}
-              class="inline-flex min-h-11 items-center font-semibold underline-offset-8 hover:underline aria-[current=page]:underline"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class="relative isolate inline-flex min-h-11 items-center rounded-full px-4 font-semibold underline-offset-8 hover:underline aria-[current=page]:bg-lime aria-[current=page]:text-ink aria-[current=page]:no-underline"
             >
+              {isActive(item.href) && (
+                <span class="absolute -inset-1 -z-10 rounded-full bg-lime blur-md motion-safe:animate-pulse" aria-hidden="true"></span>
+              )}
               {item.label}
             </a>
           </li>
@@ -91,15 +96,19 @@ const cta = waLink("Halo Revize, saya mau konsultasi gratis soal website untuk u
       </form>
     </div>
 
-    <nav aria-label="Menu utama" class="mt-10">
-      <ul class="space-y-2">
+    <!-- flex-1 + centering puts the links in the middle of the screen, between the top bar and the CTA -->
+    <nav aria-label="Menu utama" class="flex flex-1 items-center justify-center">
+      <ul class="space-y-4 text-center">
         {nav.map((item) => (
           <li>
             <a
               href={item.href}
-              aria-current={path.startsWith(item.href) ? "page" : undefined}
-              class="inline-flex min-h-11 items-center font-display text-4xl font-bold tracking-tight aria-[current=page]:text-lime"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class="relative isolate inline-flex min-h-11 items-center rounded-full px-6 py-2 font-display text-3xl font-bold tracking-tight text-cream/75 aria-[current=page]:bg-lime aria-[current=page]:text-5xl aria-[current=page]:text-ink"
             >
+              {isActive(item.href) && (
+                <span class="absolute -inset-2 -z-10 rounded-full bg-lime blur-lg motion-safe:animate-pulse" aria-hidden="true"></span>
+              )}
               {item.label}
             </a>
           </li>

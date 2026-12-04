@@ -19,8 +19,10 @@ const rows = SHOW_PRICES
     role="region"
     aria-labelledby="compare-title"
     data-lenis-prevent-horizontal
-    class="relative mt-8 overflow-x-auto rounded-[2rem] border border-ink/10"
+    class="relative mt-8 overflow-x-auto overscroll-y-auto! rounded-[2rem] border border-ink/10"
   >
+  <!-- overscroll-y-auto!: lenis.css sets overscroll-behavior: contain on [data-lenis-prevent-*] in both axes,
+       which traps vertical swipes on the table on phones. Only the horizontal axis should be contained. -->
     <table class="w-full min-w-[40rem] table-fixed border-collapse text-left">
       <caption class="sr-only">Perbandingan isi paket Start, Profil, dan Katalog</caption>
       <thead>

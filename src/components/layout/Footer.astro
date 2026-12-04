@@ -37,33 +37,4 @@ const link = "inline-flex min-h-11 items-center hover:text-lime motion-safe:tran
   <div class="border-t border-cream/15">
     <p class="mx-auto max-w-7xl px-4 py-6 text-sm text-cream/70 md:px-8">© {new Date().getFullYear()} {site.name}. Hak cipta dilindungi.</p>
   </div>
-
-  <!-- Full-width logo as the closing sign-off; decorative, the footer logo above carries the name -->
-  <div class="mx-auto max-w-7xl overflow-hidden px-4 pb-8 md:px-8">
-    <Image
-      data-wordmark
-      src={logo}
-      alt=""
-      widths={[640, 1280, 2434]}
-      sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)"
-      class="block h-auto w-full"
-    />
-  </div>
 </footer>
-
-<script>
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    gsap.from("[data-wordmark]", {
-      yPercent: 40,
-      opacity: 0,
-      duration: 1.2,
-      ease: "expo.out",
-      scrollTrigger: { trigger: "footer", start: "top 80%", once: true },
-    });
-  }
-</script>
