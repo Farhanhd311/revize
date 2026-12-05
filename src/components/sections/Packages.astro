@@ -5,6 +5,10 @@ import { waLink } from "../../config";
 import { getPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../../data/packages";
 import { getLang, href } from "../../i18n";
 
+interface Props {
+  extras?: boolean; // Custom, greeting and compare-link cards; off on /layanan
+}
+const { extras = true } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const { packages, fixedPackages } = getPackages(lang);
 const custom = packages.find((p) => p.id === "custom")!;
@@ -128,6 +132,7 @@ const check = "M5 12.5l4.5 4.5L19 7.5";
     ))}
   </ul>
 
+  {extras && (<>
   <div data-reveal>
     <div data-custom-card class="relative isolate mt-5 grid gap-10 overflow-hidden rounded-[2rem] bg-ink p-6 text-cream md:p-12 lg:grid-cols-[1fr_20rem] lg:items-center">
       <!-- Cursor spotlight, only shown on hover by the script below -->
@@ -267,6 +272,7 @@ const check = "M5 12.5l4.5 4.5L19 7.5";
       </svg>
     </span>
   </a>
+  </>)}
 </section>
 
 <style>

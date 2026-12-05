@@ -4,17 +4,15 @@ import Button from "../components/layout/Button.astro";
 import PageHero from "../components/sections/PageHero.astro";
 import Packages from "../components/sections/Packages.astro";
 import Compare from "../components/sections/Compare.astro";
-import Process from "../components/sections/Process.astro";
 import Faq from "../components/sections/Faq.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
 import { waLink } from "../config";
-import { getPackages, SHOW_PRICES, rupiah } from "../data/packages";
+import { getPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../data/packages";
 import { getLang } from "../i18n";
 
 const lang = getLang(Astro.currentLocale);
 const { addons, care, fixedPackages } = getPackages(lang);
 const list = (items: string[]) => new Intl.ListFormat(lang, { type: "conjunction" }).format(items);
-const durations = list(fixedPackages.map((p) => `${p.short} ${p.duration}`));
 const renewals = list(fixedPackages.map((p) => `${p.short} ${rupiah(p.renewal!, lang)}`));
 
 const icons = {
@@ -33,7 +31,7 @@ const t = {
     title: "Paket Jasa Pembuatan Website Bisnis — Revize",
     description: "Empat paket website untuk bisnis: landing page, company profile, katalog online, dan custom. Sudah termasuk alamat website tahun pertama. Konsultasi gratis.",
     heroLabel: "Paket jasa pembuatan website",
-    heroLead: "Pilih dari empat paket: Start, Profil, Katalog, atau Custom. Biayanya jelas sejak awal, dan alamat website tahun pertama sudah termasuk.",
+    heroLead: "Pilih dari tiga paket: Start, Profil, atau Katalog. Biayanya jelas sejak awal, dan alamat website tahun pertama sudah termasuk. Butuh fitur khusus? Kami buatkan sesuai kebutuhan.",
     heroTitle: ["Website yang bikin bisnis Anda ", "dipercaya", "."],
     consultMsg: "Halo Revize, saya mau konsultasi gratis soal paket website untuk bisnis saya.",
     consult: "Konsultasi gratis",
@@ -72,8 +70,6 @@ const t = {
     careAsk: (n: string) => `Halo Revize, saya mau tanya harga paket perawatan ${n}.`,
     pick: "Pilih paket ini",
     ask: "Tanya harga paket ini",
-    payTitle: "Pembayaran dua kali:",
-    payBody: " separuh (DP 50%) sebelum kami mulai, sisanya setelah website selesai dan Anda setujui.",
     renewLabel: SHOW_PRICES ? "Ditulis terbuka" : "Biaya tahunan",
     renewTitle: "Biaya setelah tahun pertama",
     renewLead: "Tiap tahun ada biaya perpanjangan alamat dan tempat website, seperti sewa toko. Isinya:",
@@ -83,11 +79,9 @@ const t = {
     renewCare: "Ambil paket perawatan? Biaya ini sudah termasuk.",
     renewQuote: "Besarnya kami tulis di penawaran, sebelum Anda membayar apa pun.",
     renewCareNoPrice: "Kalau Anda ambil paket perawatan, biaya ini sudah termasuk.",
+    faqLabel: "FAQ paket",
+    faqTitle: "Detail paket dan ketentuan kerja",
     faqs: [
-      {
-        q: "Apakah sudah termasuk domain dan hosting?",
-        a: "Ya, untuk tahun pertama. Alamat website (domain), tempat penyimpanan (hosting), dan gembok keamanan (SSL) sudah termasuk.",
-      },
       {
         q: "Berapa biaya setelah tahun pertama?",
         a: SHOW_PRICES
@@ -95,16 +89,22 @@ const t = {
           : "Ada biaya perpanjangan tiap tahun untuk alamat dan tempat website, seperti sewa toko. Besarnya kami tulis di penawaran sejak awal. Kalau Anda ambil paket perawatan, biaya ini sudah termasuk.",
       },
       {
-        q: "Bagaimana sistem pembayarannya?",
-        a: "Dua kali bayar. Separuh (DP 50%) sebelum kami mulai, sisanya setelah website selesai dan Anda setujui.",
+        q: "Apa bedanya biaya perpanjangan dengan paket perawatan?",
+        a: "Biaya perpanjangan itu seperti sewa toko: supaya alamat dan tempat website tetap aktif. Paket perawatan lebih lengkap: sewa itu sudah termasuk, ditambah pengecekan rutin, cadangan data, dan perubahan isi tiap bulan.",
+      },
+      ...(SHOW_PRICES && INTRO_PRICING
+        ? [{
+            q: "Apa bedanya harga perkenalan dan harga normal?",
+            a: "Harga perkenalan hanya untuk 5 klien pertama. Setelah kuota itu habis, berlaku harga normal yang tertulis di kartu paket.",
+          }]
+        : []),
+      {
+        q: "Apa yang dihitung sebagai satu revisi?",
+        a: "Satu revisi adalah satu kumpulan masukan yang Anda kirim sekaligus. Revisi di luar jatah paket, atau ganti konsep dari awal, dihitung sebagai revisi tambahan.",
       },
       {
-        q: "Saya belum punya logo, foto, atau teks. Bisa?",
-        a: "Bisa. Kami bisa bantu buatkan logo, identitas brand, dan semua teks website sebagai layanan tambahan.",
-      },
-      {
-        q: "Apakah saya bisa mengubah isi website sendiri?",
-        a: "Di paket Katalog, bisa. Anda ganti produk, harga, dan foto sendiri lewat HP. Untuk Start dan Profil, fitur ini bisa ditambahkan, atau perubahan kami kerjakan lewat paket perawatan.",
+        q: "Bagaimana kalau saya butuh fitur di luar paket?",
+        a: "Bisa. Pilih dari layanan tambahan di halaman ini, atau ceritakan kebutuhan Anda untuk paket Custom. Harganya kami tulis dalam penawaran.",
       },
       {
         q: "Apakah website saya pasti muncul di halaman pertama Google?",
@@ -114,17 +114,13 @@ const t = {
         q: "Siapa pemilik alamat dan website-nya?",
         a: "Anda. Alamat website didaftarkan atas nama Anda, dan file website kami serahkan setelah lunas.",
       },
-      {
-        q: "Berapa lama sampai website online?",
-        a: `${durations}. Waktunya dihitung sejak materi lengkap: logo, foto, dan info bisnis.`,
-      },
     ],
   },
   en: {
     title: "Website Packages for Businesses — Revize",
     description: "Four website packages for businesses: landing page, company profile, online catalog, and custom. Your own website address for the first year is included. Free consultation.",
     heroLabel: "Website design packages",
-    heroLead: "Choose from four packages: Start, Profile, Catalog, or Custom. The cost is clear from day one, and your website address for the first year is included.",
+    heroLead: "Choose from three packages: Start, Profile, or Catalog. The cost is clear from day one, and your website address for the first year is included. Need special features? We'll build them to fit.",
     heroTitle: ["A website that makes your business ", "trusted", "."],
     consultMsg: "Hi Revize, I'd like a free consultation about a website package for my business.",
     consult: "Free consultation",
@@ -163,8 +159,6 @@ const t = {
     careAsk: (n: string) => `Hi Revize, I'd like to ask about the price of the ${n} maintenance plan.`,
     pick: "Choose this plan",
     ask: "Ask about this price",
-    payTitle: "Pay in two parts:",
-    payBody: " half (a 50% deposit) before we start, and the rest once the website is done and you've approved it.",
     renewLabel: SHOW_PRICES ? "Out in the open" : "Yearly costs",
     renewTitle: "Costs after the first year",
     renewLead: "Each year there's a renewal fee for your website address and hosting, like rent for a shop. It covers:",
@@ -174,11 +168,9 @@ const t = {
     renewCare: "On a maintenance plan? This cost is already included.",
     renewQuote: "We put the amount in your quote, before you pay anything.",
     renewCareNoPrice: "If you take a maintenance plan, this cost is already included.",
+    faqLabel: "Package FAQ",
+    faqTitle: "Package details and terms",
     faqs: [
-      {
-        q: "Are the domain and hosting included?",
-        a: "Yes, for the first year. Your website address (domain), storage (hosting), and the security padlock (SSL) are all included.",
-      },
       {
         q: "How much does it cost after the first year?",
         a: SHOW_PRICES
@@ -186,16 +178,22 @@ const t = {
           : "There's a yearly renewal fee for your website address and hosting, like rent for a shop. We put the amount in your quote from the start. If you take a maintenance plan, this cost is already included.",
       },
       {
-        q: "How does payment work?",
-        a: "You pay in two parts. Half (a 50% deposit) before we start, and the rest once the website is done and you've approved it.",
+        q: "What's the difference between the renewal fee and a maintenance plan?",
+        a: "The renewal fee is like rent: it keeps your website address and hosting active. A maintenance plan covers more: that rent is included, plus regular checks, backups, and content changes every month.",
+      },
+      ...(SHOW_PRICES && INTRO_PRICING
+        ? [{
+            q: "What's the difference between the intro price and the regular price?",
+            a: "The intro price is only for the first 5 clients. Once that quota is used up, the regular price shown on each package card applies.",
+          }]
+        : []),
+      {
+        q: "What counts as one revision?",
+        a: "One revision is one batch of feedback you send at once. Revisions beyond your package's allowance, or starting over with a new concept, count as extra revisions.",
       },
       {
-        q: "I don't have a logo, photos, or text yet. Is that okay?",
-        a: "Yes. We can design your logo and brand identity, and write all the website text, as add-on services.",
-      },
-      {
-        q: "Can I change the website content myself?",
-        a: "Yes, with the Catalog package. You change products, prices, and photos yourself from your phone. For Start and Profile, this feature can be added, or we make the changes through a maintenance plan.",
+        q: "What if I need features outside the package?",
+        a: "No problem. Pick from the add-on services on this page, or tell us what you need for a Custom package. We put the price in a written quote.",
       },
       {
         q: "Will my website definitely appear on Google's first page?",
@@ -204,10 +202,6 @@ const t = {
       {
         q: "Who owns the address and the website?",
         a: "You do. The website address is registered in your name, and we hand over the website files once paid in full.",
-      },
-      {
-        q: "How long until my website is live?",
-        a: `${durations}. The clock starts once we have all the materials: logo, photos, and business details.`,
       },
     ],
   },
@@ -231,7 +225,9 @@ const consult = waLink(t.consultMsg);
     </Fragment>
   </PageHero>
 
-  <Packages />
+  <Packages extras={false} />
+
+  <Compare />
 
   <section class="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
     <p class="font-semibold text-violet">{t.chooseLabel}</p>
@@ -249,8 +245,6 @@ const consult = waLink(t.consultMsg);
       <Button href={consult} target="_blank" rel="noopener" class="min-h-12 self-start md:self-auto">{t.consult}</Button>
     </div>
   </section>
-
-  <Compare />
 
   <section class="bg-ink text-cream">
     <div class="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-32">
@@ -332,12 +326,6 @@ const consult = waLink(t.consultMsg);
     </ul>
   </section>
 
-  <Process>
-    <p class="mt-12 max-w-2xl rounded-[2rem] border-2 border-cream/30 p-6 text-lg">
-      <span class="font-bold">{t.payTitle}</span>{t.payBody}
-    </p>
-  </Process>
-
   <section class="mx-auto max-w-5xl px-4 py-20 text-center md:px-8 md:py-32">
     <p class="font-semibold text-violet">{t.renewLabel}</p>
     <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-bold md:text-5xl">{t.renewTitle}</h2>
@@ -379,6 +367,6 @@ const consult = waLink(t.consultMsg);
     )}
   </section>
 
-  <Faq items={t.faqs} />
+  <Faq items={t.faqs} label={t.faqLabel} title={t.faqTitle} />
   <ClosingCta />
 </BaseLayout>

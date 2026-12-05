@@ -1,6 +1,8 @@
 ---
 interface Props {
   items?: { q: string; a: string }[]; // defaults to the home page FAQ; `a` is trusted HTML (our own copy only)
+  label?: string;
+  title?: string;
 }
 
 import { getPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../../data/packages";
@@ -78,12 +80,12 @@ const t = {
 }[lang];
 const homeFaqs = t.faqs;
 
-const { items: faqs = homeFaqs } = Astro.props;
+const { items: faqs = homeFaqs, label = "FAQ", title = t.title } = Astro.props;
 ---
 
 <section data-wa-hide class="mx-auto max-w-3xl px-4 py-20 md:py-32">
-  <p class="font-semibold text-violet">FAQ</p>
-  <h2 class="mt-3 text-3xl font-bold md:text-5xl">{t.title}</h2>
+  <p class="font-semibold text-violet">{label}</p>
+  <h2 class="mt-3 text-3xl font-bold md:text-5xl">{title}</h2>
 
   <div class="mt-12 divide-y divide-ink/15 border-y border-ink/15">
     {faqs.map((f) => (
