@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Carousel: Harga perkenalan, kuota 5 klien</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Same conventions as kenapa-website.html: slides side by side, one shared thread.
+     Facts and wording follow src/data/packages.ts, Faq.astro and pages/layanan.astro. */
+  body { display: flex; width: max-content; }
+  .art { color: var(--color-plum); }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  .logo { height: 76px; width: auto; }
+  .count { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .violet { background: var(--color-violet); color: var(--color-cream); }
+  .cream  { background: var(--color-cream);  color: var(--color-ink); }
+  .lime   { background: var(--color-lime);   color: var(--color-ink); }
+  .ink    { background: var(--color-ink);    color: var(--color-cream); }
+
+  em { font-style: normal; }
+  .violet em, .ink em { color: var(--color-lime); }
+  .cream em { color: var(--color-violet); }
+
+  .hook .content { margin-top: 110px; }
+  .hook h1 { font-size: 108px; margin-top: 40px; }
+  .hook .body { margin-top: 40px; max-width: 800px; }
+  .hook .next { margin-top: 56px; }
+
+  .point { margin-top: 110px; }
+  .point h2 { font-size: 84px; }
+  .point .body { margin-top: 44px; font-size: 40px; max-width: 860px; }
+
+  /* Slide 3: the three questions as chat bubbles. */
+  .chat { margin-top: 52px; display: flex; flex-direction: column; gap: 22px; }
+  .chat .pill { font-size: 40px; font-weight: 600; padding: 26px 40px; border: 3px solid currentColor; }
+  .chat .pill:nth-child(2) { align-self: flex-end; background: var(--color-violet); color: var(--color-cream); border-color: var(--color-violet); }
+
+  /* Slides 5 and 8: three rows. */
+  .rows { margin-top: 48px; padding: 0; }
+  .rows li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 28px 0; border-top: 3px solid var(--color-ink); }
+  .rows .q { font-size: 38px; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+  .rows .pill { background: var(--color-lime); font-size: 36px; font-weight: 800; padding: 22px 36px; flex: none; }
+  .rows .name { font-family: var(--font-display); font-weight: 700; font-size: 46px; letter-spacing: -0.03em; }
+  .rows .name small { display: block; margin-top: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 32px; letter-spacing: 0; }
+  .rows .price { text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 44px; letter-spacing: -0.03em; color: var(--color-violet); flex: none; }
+  .rows .price s { display: block; margin-top: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 32px; letter-spacing: 0; color: var(--color-ink); }
+  .tags { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+  .tags .solid { background: var(--color-ink); color: var(--color-cream); }
+
+  .closing h2 { font-size: 108px; margin-top: 130px; }
+  .closing .body { margin-top: 36px; max-width: 860px; }
+  .closing .cta { margin-top: 56px; background: var(--color-ink); color: var(--color-cream); }
+  .closing .handle { margin-top: 44px; font-family: var(--font-display); font-weight: 700; font-size: 44px; letter-spacing: -0.03em; }
+</style>
+</head>
+<body>
+<!-- One thread drawn across a 9720×1350 strip; each slide shows its 1080px window of it. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <path id="thread" d="
+    M-120 1270
+    C 260 1120, 620 1400, 1080 1230
+    S 1700 1130, 2160 1260
+    S 2800 1350, 3240 1240
+    S 3900 1140, 4320 1270
+    S 4960 1360, 5400 1250
+    S 6060 1140, 6480 1270
+    S 7120 1360, 7560 1260
+    S 8220 1230, 8640 1290
+    S 9300 1350, 9840 1220" />
+</svg>
+
+<section class="post violet hook">
+  <svg class="art" viewBox="0 0 1080 1350" stroke-width="56" aria-hidden="true"><use href="#thread"/></svg>
+  <header><img class="logo" src="../src/assets/brand/logo.png" alt="Revize"><span class="count">@revize.cre · 1 / 9</span></header>
+  <div class="content">
+    <span class="pill outline">Harga perkenalan · kuota 5 klien</span>
+    <h1 class="display">They Googled you. <em>Found nothing.</em></h1>
+    <p class="body">Website untuk bisnismu, mulai Rp 1.000.000.</p>
+    <span class="pill outline next">Geser →</span>
+  </div>
+</section>
+
+<section class="post ink">
+  <svg class="art" viewBox="1080 0 1080 1350" stroke-width="56" aria-hidden="true"><use href="#thread"/></svg>
+  <header><img class="logo" src="../src/assets/brand/logo.png" alt="Revize"><span class="count">@revize.cre · 2 / 9</span></header>
+  <div class="point">
+    <h2 class="display">Then they called <em>someone else.</em></h2>
+    <p class="body">Pelanggan kebanyakan mencari lewat HP. Kalau bisnismu tidak ketemu, yang mereka chat bisnis lain.</p>
+  </div>
+</section>
+
+<section class="post cream">
+  <svg class="art" viewBox="2160 0 1080 1350" stroke-width="56" aria-hidden="true"><use href="#thread"/></svg>
+  <header><img class="logo" src="../src/assets/brand/logo-dark.png" alt="Revize"><span class="count">@revize.cre · 3 / 9</span></header>
+  <div class="point">
+    <h2 class="display">Sound <em>familiar?</em></h2>
+    <div class="chat">
+      <span class="pill">“Harga berapa, kak?”</span>
+      <span class="pill">“Lokasinya di mana?”</span>
+      <span class="pill">“Ada katalognya?”</span>
+    </div>
+    <p class="body">Sudah dijawab panjang lebar, eh cuma <span style="white-space:nowrap">di-read</span>. Besok ditanya lagi.</p>
+  </div>
+</section>
+
+<section class="post cream">
+  <svg class="art" viewBox="3240 0 1080 1350" stroke-width="56" aria-hidden="true"><use href="#thread"/></svg>
+  <header><img class="logo" src="../src/assets/brand/logo-dark.png" alt="Revize"><span class="count">@revize.cre · 4 / 9</span></header>
+  <div class="point">
+    <h2 class="display">One link <em>fixes it.</em></h2>
+    <p class="body">Layanan, harga, peta lokasi, dan tombol chat WhatsApp di satu halaman. Pelanggan cukup scroll, lalu chat kamu di WhatsApp.</p>
+  </div>
+</section>
+
+<section class="post cream">
+  <svg class="art" viewBox="4320 0 1080 1350" stroke-width="56" aria-hidden="true"><use href="#thread"/></svg>
+  <header><img class="logo" src="../src/assets/brand/logo-dark.png" alt="Revize"><span class="count">@revize.cre · 5 / 9</span></header>
+  <div class="point">
+    <h2 class="display">Which one <em>are you?</em></h2>
+    <ul class="rows">
+      <li><span class="q">Baru mulai, ingin cepat online, dan dana terbatas</span><span class="pill">Start</span></li>
+      <li><span class="q">Bisnis jasa yang ingin terlihat profesional dan dipercaya</span><span class="pill">Profil</span></li>
+      <li><span class="q">Punya banyak produk dan pesanan lewat WhatsApp</span><span class="pill">Katalog</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="post cream">
+  <svg class="art" viewBox="5400 0 1080 1350" stroke-width="56" aria-hidden="true"><use href="#thread"/></svg>
+  <header><img class="logo" src="../src/assets/brand/logo-dark.png" alt="Revize"><span class="count">@revize.cre · 6 / 9</span></header>
+  <div class="point">
+    <h2 class="display">No hidden <em>costs.</em></h2>
+    <p class="body">Alamat website (domain), tempat penyimpanan (hosting), dan gembok keamanan (SSL) tahun pertama sudah termasuk.</p>
+    <div class="tags">
+      <!-- Start hosting 515.000 + .my.id 35.000, from src/data/packages.ts -->
+      <span class="pill outline">Tahun berikutnya mulai Rp 550.000 per tahun</span>
+      <span class="pill outline">Pembuatan: DP 50%, sisanya setelah kamu setujui</span>
+    </div>
+  </div>
+</section>
+
+<section class="post violet">
+  <svg class="art" viewBox="6480 0 1080 1350" stroke-width="56" aria-hidden="true"><use href="#thread"/></svg>
+  <header><img class="logo" src="../src/assets/brand/logo.png" alt="Revize"><span class="count">@revize.cre · 7 / 9</span></header>
+  <div class="point">
+    <h2 class="display">Client 6 pays <em>full price.</em></h2>
+    <p class="body">Harga perkenalan hanya untuk 5 klien. Setelah kuota itu habis, berlaku harga normal: lebih mahal Rp 500.000 sampai Rp 1.500.000.</p>
+  </div>
+</section>
+
+<section class="post cream">
+  <svg class="art" viewBox="7560 0 1080 1350" stroke-width="56" aria-hidden="true"><use href="#thread"/></svg>
+  <header><img class="logo" src="../src/assets/brand/logo-dark.png" alt="Revize"><span class="count">@revize.cre · 8 / 9</span></header>
+  <div class="point" style="margin-top:70px">
+    <h2 class="display">The intro <em>price.</em></h2>
+    <ul class="rows" style="margin-top:40px">
+      <li><span class="name">Start<small>3–5 hari kerja · 2x revisi</small></span><span class="price">Rp 1.000.000<s>normal Rp 1.500.000</s></span></li>
+      <li><span class="name">Profil<small>7–14 hari kerja · 3x revisi</small></span><span class="price">Rp 2.500.000<s>normal Rp 3.500.000</s></span></li>
+      <li><span class="name">Katalog<small>14–21 hari kerja · 3x revisi</small></span><span class="price">Rp 4.500.000<s>normal Rp 6.000.000</s></span></li>
+    </ul>
+    <div class="tags" style="margin-top:20px">
+      <span class="pill solid">Kuota 5 klien · alamat website 1 tahun termasuk</span>
+    </div>
+  </div>
+</section>
+
+<section class="post lime closing">
+  <svg class="art" viewBox="8640 0 1080 1350" stroke-width="56" aria-hidden="true"><use href="#thread"/></svg>
+  <header><img class="logo" src="../src/assets/brand/logo-dark.png" alt="Revize"><span class="count">@revize.cre · 9 / 9</span></header>
+  <h2 class="display">Lock in your price.</h2>
+  <p class="body">Komen PROMO, kami kirim detailnya lewat DM. Konsultasi gratis, tanpa kewajiban memesan.</p>
+  <span class="pill cta">Komen: PROMO</span>
+  <p class="handle">@revize.cre</p>
+</section>
+</body>
+</html>

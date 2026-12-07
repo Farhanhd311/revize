@@ -11,9 +11,12 @@ import { getPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../data/package
 import { getLang } from "../i18n";
 
 const lang = getLang(Astro.currentLocale);
-const { addons, care, fixedPackages } = getPackages(lang);
+const { addons, care, fixedPackages, domains } = getPackages(lang);
 const list = (items: string[]) => new Intl.ListFormat(lang, { type: "conjunction" }).format(items);
-const renewals = list(fixedPackages.map((p) => `${p.short} ${rupiah(p.renewal!, lang)}`));
+// Addresses a package offers; its yearly total is hosting (p.renewal) + the address price.
+const renewOptions = (p: (typeof fixedPackages)[number]) => domains.filter((d) => d.for.includes(p.id));
+const or = new Intl.ListFormat(lang, { type: "disjunction" });
+const renewals = list(fixedPackages.map((p) => `${p.short} ${or.format(renewOptions(p).map((d) => `${rupiah(p.renewal! + d.price, lang)} (${d.ext})`))}`));
 
 const icons = {
   globe: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9",
@@ -75,6 +78,9 @@ const t = {
     renewLead: "Tiap tahun ada biaya perpanjangan alamat dan tempat website, seperti sewa toko. Isinya:",
     renewItems: ["Alamat website", "Tempat penyimpanan", "Gembok keamanan", "Pengecekan rutin"],
     renewSr: "Biaya perpanjangan per tahun",
+    withDomain: (ext: string) => `Dengan alamat ${ext}`,
+    renewParts: (host: string, address: string) => `Tempat website ${host} + alamat ${address}`,
+    renewSum: "Total per tahun adalah tempat website paket Anda ditambah alamat website yang Anda pilih. Biaya ini dibayar penuh di awal, tanpa DP.",
     perYear: "per tahun",
     renewCare: "Ambil paket perawatan? Biaya ini sudah termasuk.",
     renewQuote: "Besarnya kami tulis di penawaran, sebelum Anda membayar apa pun.",
@@ -85,7 +91,7 @@ const t = {
       {
         q: "Berapa biaya setelah tahun pertama?",
         a: SHOW_PRICES
-          ? `${renewals} per tahun. Kalau Anda ambil paket perawatan, biaya ini sudah termasuk.`
+          ? `${renewals} per tahun, tergantung alamat website yang Anda pilih. Biaya ini dibayar penuh di awal, tanpa DP. Kalau Anda ambil paket perawatan, biaya ini sudah termasuk.`
           : "Ada biaya perpanjangan tiap tahun untuk alamat dan tempat website, seperti sewa toko. Besarnya kami tulis di penawaran sejak awal. Kalau Anda ambil paket perawatan, biaya ini sudah termasuk.",
       },
       {
@@ -164,6 +170,9 @@ const t = {
     renewLead: "Each year there's a renewal fee for your website address and hosting, like rent for a shop. It covers:",
     renewItems: ["Website address", "Hosting", "Security padlock", "Regular checks"],
     renewSr: "Yearly renewal cost",
+    withDomain: (ext: string) => `With a ${ext} address`,
+    renewParts: (host: string, address: string) => `Hosting ${host} + address ${address}`,
+    renewSum: "The yearly total is your package's hosting plus the website address you choose. It is paid in full upfront, with no deposit.",
     perYear: "per year",
     renewCare: "On a maintenance plan? This cost is already included.",
     renewQuote: "We put the amount in your quote, before you pay anything.",
@@ -174,7 +183,7 @@ const t = {
       {
         q: "How much does it cost after the first year?",
         a: SHOW_PRICES
-          ? `${renewals} per year. If you take a maintenance plan, this cost is already included.`
+          ? `${renewals} per year, depending on the website address you choose. It is paid in full upfront, with no deposit. If you take a maintenance plan, this cost is already included.`
           : "There's a yearly renewal fee for your website address and hosting, like rent for a shop. We put the amount in your quote from the start. If you take a maintenance plan, this cost is already included.",
       },
       {
@@ -349,12 +358,22 @@ const consult = waLink(t.consultMsg);
           {fixedPackages.map((p) => (
             <li class="rounded-[1.5rem] bg-cream/10 p-6 ring-1 ring-cream/20">
               <p class="font-semibold">{p.name}</p>
-              <p class="mt-2 font-display text-3xl font-bold whitespace-nowrap">{rupiah(p.renewal!, lang)}</p>
-              <p class="mt-1 text-sm">{t.perYear}</p>
+              <ul class="mt-4 grid gap-5">
+                {renewOptions(p).map((d) => (
+                  <li class="border-t border-cream/20 pt-5">
+                    <p class="font-semibold">{t.withDomain(d.ext)}</p>
+                    <p class="mt-1 font-display text-3xl font-bold whitespace-nowrap">{rupiah(p.renewal! + d.price, lang)}</p>
+                    <p class="mt-1 text-sm">{t.perYear}</p>
+                    <p class="mt-2 text-sm">{t.renewParts(rupiah(p.renewal!, lang), rupiah(d.price, lang))}</p>
+                    {d.note && <p class="mt-1 text-sm">{d.note}</p>}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
-        <p class="mx-auto mt-8 inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-left font-semibold text-ink">
+        <p class="mx-auto mt-8 max-w-2xl text-lg">{t.renewSum}</p>
+        <p class="mx-auto mt-6 inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-left font-semibold text-ink">
           <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
           {t.renewCare}
         </p>

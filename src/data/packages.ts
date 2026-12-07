@@ -18,7 +18,7 @@ type Package = {
   icon: string;
   introPrice?: number;
   price?: number;
-  renewal?: number;
+  renewal?: number; // hosting part per year; the address from `domains` is added on top
   duration: L;
   revisions?: number;
   recommended?: boolean;
@@ -38,7 +38,7 @@ const packages: Package[] = [
     icon: "M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z",
     introPrice: 1_000_000,
     price: 1_500_000,
-    renewal: 350_000,
+    renewal: 515_000,
     duration: { id: "3–5 hari kerja", en: "3–5 working days" },
     revisions: 2,
     features: {
@@ -70,7 +70,7 @@ const packages: Package[] = [
     icon: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 9h18",
     introPrice: 2_500_000,
     price: 3_500_000,
-    renewal: 500_000,
+    renewal: 665_000,
     duration: { id: "7–14 hari kerja", en: "7–14 working days" },
     revisions: 3,
     recommended: true,
@@ -105,7 +105,7 @@ const packages: Package[] = [
     icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
     introPrice: 4_500_000,
     price: 6_000_000,
-    renewal: 750_000,
+    renewal: 865_000,
     duration: { id: "14–21 hari kerja", en: "14–21 working days" },
     revisions: 3,
     features: {
@@ -349,5 +349,13 @@ const care: { name: L; price: number; features: L<string[]> }[] = [
   },
 ];
 
+// Yearly renewal per address; the client's yearly total is the package's `renewal` plus one of these.
+// Provider list prices before PPN 11%, checked 7 Dec 2026. `for` = package ids that offer the address.
+const domains: { ext: string; price: number; for: string[]; note: L }[] = [
+  { ext: ".my.id", price: 35_000, for: ["start"], note: { id: "", en: "" } },
+  { ext: ".com", price: 235_000, for: ["start", "profil", "katalog"], note: { id: "", en: "" } },
+  { ext: ".co.id", price: 300_000, for: ["profil", "katalog"], note: { id: "Butuh dokumen usaha (NIB atau NPWP).", en: "Needs business documents (NIB or NPWP)." } },
+];
+
 export const getPackages = (lang: Lang) =>
-  localize({ packages, fixedPackages, comparison, addons, care }, lang);
+  localize({ packages, fixedPackages, comparison, addons, care, domains }, lang);

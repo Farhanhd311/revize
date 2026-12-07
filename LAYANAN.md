@@ -93,7 +93,7 @@ Masih ragu? Konsultasi gratis via WhatsApp dulu. Revize akan merekomendasikan pa
 | Waktu | Biaya | Keterangan |
 | --- | --- | --- |
 | Tahun pertama | Rp 2.500.000 (harga perkenalan, 5 klien pertama) atau Rp 3.500.000 (harga normal) | Pembuatan website + alamat + tempat penyimpanan + SSL, dibayar DP 50% lalu pelunasan 50% |
-| Tahun kedua dan seterusnya | Rp 500.000 per tahun | Perpanjangan alamat dan tempat penyimpanan |
+| Tahun kedua dan seterusnya | Rp 900.000 per tahun (dengan alamat .com) | Perpanjangan alamat dan tempat penyimpanan, dibayar penuh di awal |
 | Atau, pilih perawatan | Rp 150.000 per bulan | Sudah termasuk perpanjangan + 1 perubahan isi per bulan |
 
 ## Gambaran pasar
@@ -194,7 +194,7 @@ Ketentuan yang ditulis terbuka di halaman /layanan membuat calon klien lebih yak
 
 **Selalu termasuk di semua paket:** desain custom, tampil rapi di HP, domain + hosting + SSL tahun pertama, tombol WhatsApp, SEO dasar, pendaftaran ke Google Search Console, dan konsultasi gratis sebelum mulai.
 
-**Pembayaran:** DP 50% sebelum pengerjaan, pelunasan 50% setelah website selesai dan disetujui, sebelum serah terima akses. Ini pola standar di pasar ([Iniwebsitemu](https://iniwebsitemu.com/artikel/biaya-pembuatan-website-indonesia-2025-panduan-harga-lengkap), [Tapak Digital](https://tapak-digital.github.io/)).
+**Pembayaran:** biaya perpanjangan tahunan dibayar penuh di awal, tanpa DP (diputuskan 8 Des 2026). Untuk pembuatan website: DP 50% sebelum pengerjaan, pelunasan 50% setelah website selesai dan disetujui, sebelum serah terima akses. Ini pola standar di pasar ([Iniwebsitemu](https://iniwebsitemu.com/artikel/biaya-pembuatan-website-indonesia-2025-panduan-harga-lengkap), [Tapak Digital](https://tapak-digital.github.io/)).
 
 **Revisi:** satu revisi = satu kumpulan masukan yang dikirim sekaligus. Revisi di luar jatah atau perubahan konsep dari awal dihitung terpisah.
 
@@ -204,13 +204,20 @@ Ketentuan yang ditulis terbuka di halaman /layanan membuat calon klien lebih yak
 
 **Tanpa janji peringkat Google:** Revize membuat website yang siap ditemukan, tapi tidak menjanjikan posisi tertentu di hasil pencarian.
 
-**Biaya tahun kedua (ditulis terbuka):** domain .com normalnya sekitar Rp 209.900/tahun dan .id sekitar Rp 252.900/tahun di registrar besar ([Hostinger](https://www.hostinger.com/id/domain), [Hostinger .id](https://www.hostinger.com/id/tld/domain-id?niaga=1)). Rekomendasi biaya perpanjangan (domain + hosting + SSL + pengecekan teknis):
+**Biaya tahun kedua (ditulis terbuka):** domain .com normalnya sekitar Rp 209.900/tahun dan .id sekitar Rp 252.900/tahun di registrar besar ([Hostinger](https://www.hostinger.com/id/domain), [Hostinger .id](https://www.hostinger.com/id/tld/domain-id?niaga=1)). Diputuskan 8 Des 2026: biaya perpanjangan per tahun = tempat website (hosting) sesuai paket + alamat website (domain) yang dipilih klien. Acuannya: total dengan alamat .com adalah Rp 750.000 (Start), Rp 900.000 (Profil), Rp 1.100.000 (Katalog). Angka di website diambil dari `src/data/packages.ts`.
 
-| Paket | Perpanjangan per tahun (rekomendasi) |
-| --- | --- |
-| Start | Rp 350.000 |
-| Profil | Rp 500.000 |
-| Katalog | Rp 750.000 |
+| Paket | Tempat website | Alamat | Harga alamat | Total per tahun |
+| --- | --- | --- | --- | --- |
+| Start | Rp 515.000 | .my.id | Rp 35.000 | Rp 550.000 |
+| Start | Rp 515.000 | .com | Rp 235.000 | Rp 750.000 |
+| Profil | Rp 665.000 | .com | Rp 235.000 | Rp 900.000 |
+| Profil | Rp 665.000 | .co.id | Rp 300.000 | Rp 965.000 |
+| Katalog | Rp 865.000 | .com | Rp 235.000 | Rp 1.100.000 |
+| Katalog | Rp 865.000 | .co.id | Rp 300.000 | Rp 1.165.000 |
+
+Harga alamat mengikuti harga daftar DomaiNesia (dicek 7 Des 2026, belum termasuk PPN 11%). Alamat .co.id butuh dokumen usaha (NIB atau NPWP).
+
+Catatan internal, tidak ditampilkan di website: biaya hosting Revize ke penyedia sekitar Rp 216.000 (Rp 18.000 x 12) sampai Rp 384.000 (Rp 32.000 x 12) per tahun, belum termasuk PPN 11%.
 
 Catatan teknis untuk pemilik: website Revize berupa situs statis (Astro), jadi biaya hosting bisa sangat rendah. Untuk situs klien, pastikan layanan hosting yang dipakai mengizinkan penggunaan komersial di paket yang dipilih. Paket gratis sebagian penyedia hanya untuk pemakaian pribadi.
 
@@ -257,7 +264,7 @@ Halaman /layanan sebaiknya disusun dari "pilih paket" ke "yakin" ke "hubungi", d
 6. **Add-on**: daftar ringkas dengan harga "mulai dari".
 7. **Perawatan bulanan**: dua kartu Rawat Dasar dan Rawat Plus.
 8. **Proses dan pembayaran**: 4 langkah (pakai ulang section Proses di beranda) + keterangan DP 50% / pelunasan 50%.
-9. **Biaya setelah tahun pertama**: tabel kecil perpanjangan per paket. Ini pembeda Revize, karena kebanyakan pesaing tidak menuliskannya.
+9. **Biaya setelah tahun pertama**: total per kombinasi paket + alamat website (.my.id, .com, .co.id), dengan rincian tempat website + alamat. Ini pembeda Revize, karena kebanyakan pesaing tidak menuliskannya.
 10. **FAQ layanan + CTA penutup**: pertanyaan dari bagian FAQ di bawah, lalu CTA berlatar lime seperti di beranda.
 
 Aturan kejujuran untuk halaman ini: jangan memakai label "Paling laris" atau "Paling banyak dipilih" sebelum ada data penjualan nyata. Pakai "Rekomendasi kami". Tidak ada testimoni atau logo klien sampai ada yang asli.
@@ -267,8 +274,8 @@ Aturan kejujuran untuk halaman ini: jangan memakai label "Paling laris" atau "Pa
 Delapan pertanyaan ini paling sering muncul di halaman jasa sejenis, dan jawabannya mengikuti ketentuan di atas.
 
 1. **Apakah harga sudah termasuk domain dan hosting?** Ya, untuk tahun pertama. Biaya tahun berikutnya tercantum jelas di halaman ini.
-2. **Berapa biaya setelah tahun pertama?** Start Rp 350.000, Profil Rp 500.000, Katalog Rp 750.000 per tahun, atau sudah termasuk bila mengambil paket perawatan.
-3. **Bagaimana sistem pembayarannya?** DP 50% sebelum mulai, pelunasan 50% setelah website selesai dan Anda setujui.
+2. **Berapa biaya setelah tahun pertama?** Tergantung alamat website: Start Rp 550.000 (.my.id) atau Rp 750.000 (.com), Profil Rp 900.000 (.com) atau Rp 965.000 (.co.id), Katalog Rp 1.100.000 (.com) atau Rp 1.165.000 (.co.id) per tahun. Sudah termasuk bila mengambil paket perawatan.
+3. **Bagaimana sistem pembayarannya?** Untuk pembuatan website: DP 50% sebelum mulai, pelunasan 50% setelah website selesai dan Anda setujui. Biaya perpanjangan tahunan dibayar penuh di awal, tanpa DP.
 4. **Saya belum punya logo, foto, atau teks. Bisa?** Bisa. Revize membantu lewat add-on desain logo, paket identitas brand, dan copywriting.
 5. **Apakah saya bisa mengubah isi website sendiri?** Paket Katalog sudah termasuk dashboard. Untuk Start dan Profil, tersedia add-on dashboard, atau perubahan dikerjakan Revize lewat paket perawatan.
 6. **Apakah website saya pasti muncul di halaman pertama Google?** Tidak ada yang bisa menjamin posisi tertentu. Revize memastikan website siap ditemukan: cepat, rapi di HP, SEO dasar, dan terdaftar di Google Search Console.
