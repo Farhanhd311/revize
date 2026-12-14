@@ -7,20 +7,83 @@ import Footer from "../components/layout/Footer.astro";
 import ScrollProgress from "../components/layout/ScrollProgress.astro";
 import Cursor from "../components/layout/Cursor.astro";
 import WhatsAppFloat from "../components/layout/WhatsAppFloat.astro";
-import { getLang, switchHref } from "../i18n";
+import { site } from "../config";
+import { getLang, isTranslated, switchHref } from "../i18n";
 
 interface Props {
   title: string;
   description: string;
   headerTone?: "light" | "dark";
+  ogImage?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, headerTone = "light" } = Astro.props;
+const {
+  title,
+  description,
+  headerTone = "light",
+  ogImage,
+  ogType = "website",
+  noindex = false,
+  jsonLd,
+} = Astro.props;
 const lang = getLang(Astro.currentLocale);
-// hreflang alternates need absolute URLs, so they appear once `site` is set in astro.config.mjs
-const alternates = Astro.site
-  ? (["en", "id"] as const).map((l) => ({ l, url: new URL(switchHref(Astro.url.pathname, l), Astro.site) }))
-  : [];
+const resolvedOgImage = ogImage ?? (lang === "id" ? "/og-image-id.png" : "/og-image.png");
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+// hreflang alternates apply only to pages that exist in both languages; trailing slash matches canonical & sitemap
+const withSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
+const alternates =
+  Astro.site && !noindex && isTranslated(Astro.url.pathname)
+    ? (["id", "en"] as const).map((l) => ({
+        l,
+        url: new URL(withSlash(switchHref(Astro.url.pathname, l)), Astro.site),
+      }))
+    : [];
+const ogImageUrl = Astro.site ? new URL(resolvedOgImage, Astro.site).href : resolvedOgImage;
+const origin = Astro.site?.origin;
+
+const baseSchemas: Record<string, unknown>[] =
+  origin && !noindex
+    ? [
+        {
+          "@type": "ProfessionalService",
+          "@id": `${origin}/#organization`,
+          name: site.name,
+          url: origin,
+          logo: `${origin}/apple-touch-icon.png`,
+          image: ogImageUrl,
+          email: site.email,
+          telephone: `+${site.whatsapp}`,
+          description:
+            lang === "id"
+              ? "Creative agency jasa pembuatan website dan identitas brand untuk UMKM hingga perusahaan di seluruh Indonesia."
+              : "Creative agency building websites and brand identities for businesses across Indonesia.",
+          areaServed: { "@type": "Country", name: "Indonesia" },
+          availableLanguage: ["Indonesian", "English"],
+          sameAs: [
+            `https://instagram.com/${site.instagram}`,
+            `https://www.tiktok.com/@${site.tiktok}`,
+          ],
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${origin}/#website`,
+          url: origin,
+          name: site.name,
+          publisher: { "@id": `${origin}/#organization` },
+          inLanguage: ["id", "en"],
+        },
+      ]
+    : [];
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const graph = [...baseSchemas, ...extraSchemas];
+const serializedSchema =
+  graph.length > 0
+    ? JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")
+    : "";
 ---
 
 <!doctype html>
@@ -30,10 +93,34 @@ const alternates = Astro.site
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#6C3BF5" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonicalUrl && !noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {alternates.map((a) => <link rel="alternate" hreflang={a.l} href={a.url} />)}
     {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].url} />}
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && !noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:locale" content={lang === "id" ? "id_ID" : "en_US"} />
+    {alternates.length > 0 && <meta property="og:locale:alternate" content={lang === "id" ? "en_US" : "id_ID"} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {serializedSchema && <script type="application/ld+json" set:html={serializedSchema} />}
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

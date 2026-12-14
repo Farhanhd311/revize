@@ -81,8 +81,23 @@ const t = {
 const homeFaqs = t.faqs;
 
 const { items: faqs = homeFaqs, label = "FAQ", title = t.title } = Astro.props;
+
+const stripHtml = (s: string) => s.replace(/<[^>]+>/g, "");
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: stripHtml(f.a),
+    },
+  })),
+}).replace(/</g, "\\u003c");
 ---
 
+<script type="application/ld+json" set:html={faqSchema} />
 <section data-wa-hide class="mx-auto max-w-3xl px-4 py-20 md:py-32">
   <p class="font-semibold text-violet">{label}</p>
   <h2 class="mt-3 text-3xl font-bold md:text-5xl">{title}</h2>
