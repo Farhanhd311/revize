@@ -56,6 +56,11 @@ const baseSchemas: Record<string, unknown>[] =
           image: ogImageUrl,
           email: site.email,
           telephone: `+${site.whatsapp}`,
+          priceRange: "Rp 1.000.000 - Rp 6.000.000",
+          address: {
+            "@type": "PostalAddress",
+            addressCountry: "ID",
+          },
           description:
             lang === "id"
               ? "Creative agency jasa pembuatan website dan identitas brand untuk bisnis, organisasi, dan komunitas di seluruh Indonesia."
