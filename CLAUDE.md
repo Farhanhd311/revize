@@ -1,6 +1,7 @@
 # CLAUDE.md — Website Profil Revize
 
-Website profil untuk creative agency Revize: jasa pembuatan website dan branding untuk UMKM.
+Website profil untuk creative agency Revize: jasa pembuatan website dan branding
+untuk bisnis, organisasi, komunitas, dan acara.
 Spesifikasi lengkap ada di `PRD.md`. Baca PRD sebelum mengerjakan fitur atau halaman baru.
 
 Bahasa konten website: **Bahasa Indonesia**. Bahasa komentar kode: bebas (Inggris disarankan).
@@ -158,7 +159,8 @@ public/            favicon, og-image, gambar statis
 
 ## 8. Gaya bahasa
 
-Pembaca utama: pemilik UMKM yang awam teknologi. Sumber istilah, perumpamaan, dan nama paket
+Pembaca utama: siapa saja yang butuh website dan awam teknologi, baik dari bisnis, organisasi, komunitas,
+maupun panitia acara. Sumber istilah, perumpamaan, dan nama paket
 (Start, Profil, Katalog, Custom): bagian "Penjelasan paket untuk orang awam" di `LAYANAN.md`.
 
 1. Jual hasil, bukan teknis. "SEO" → "lebih mudah ditemukan di Google", "responsif" → "tampil rapi di HP",
@@ -167,6 +169,9 @@ Pembaca utama: pemilik UMKM yang awam teknologi. Sumber istilah, perumpamaan, da
 2. Istilah yang dicari di Google ("jasa pembuatan website", "landing page", "company profile", "toko online")
    tetap dipakai, tapi selalu diberi penjelasan singkat di dekatnya, misalnya "Landing page (website satu halaman)".
 3. Kalimat pendek, satu ide per kalimat, maksimal sekitar 20 kata.
-4. Pakai contoh jenis usaha nyata: katering, salon, bengkel, laundry, toko kue.
+4. Bicara langsung ke "Anda", jangan berasumsi pembaca punya usaha. Hindari "bisnis Anda", "pelanggan", dan "kompetitor";
+   pakai "Anda", "pengunjung", atau "orang". Pengecualian: paket Katalog, karena memang untuk berjualan.
+   Sebut "bisnis, organisasi, komunitas" hanya di titik penting (pembuka, footer, meta, Tentang), jangan diulang di tiap bagian.
+   Contoh boleh campuran (komunitas, acara, toko), tapi jangan menonjolkan jenis usaha tertentu seperti katering, salon, atau bengkel.
 5. Sapaan "Anda", nada ramah dan jelas, tanpa janji berlebihan (tidak ada "pasti halaman 1 Google" atau "dijamin laris").
 6. Jangan mencantumkan harga sampai harga di `LAYANAN.md` final.

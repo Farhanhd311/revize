@@ -4,55 +4,57 @@ Nov 25, 2026 · @Elsa
 
 ## Ringkasan
 
+Layanan Revize untuk siapa saja yang butuh website: bisnis, organisasi, komunitas, dan panitia acara. Teks di website tidak boleh berasumsi bahwa pembaca punya usaha.
+
 Revize sebaiknya menawarkan 3 paket website dengan harga pasti dan 1 paket custom, ditambah add-on dan paket perawatan bulanan. Harga di bawah adalah rekomendasi awal untuk diputuskan pemilik, diposisikan di tengah pasar UMKM: di atas jasa template murah, di bawah agensi besar.
 
 | Paket | Cocok untuk | Harga perkenalan (5 klien pertama) | Harga normal | Waktu pengerjaan | Revisi |
 | --- | --- | --- | --- | --- | --- |
-| Revize Start (landing page) | Usaha baru, promosi satu produk/jasa | Rp 1.000.000 | Rp 1.500.000 | 3–5 hari kerja | 2x |
-| Revize Profil (company profile) — rekomendasi kami | Usaha jasa yang butuh terlihat kredibel | Rp 2.500.000 | Rp 3.500.000 | 7–14 hari kerja | 3x |
-| Revize Katalog (katalog + pesan via WhatsApp) | Usaha yang menjual banyak produk | Rp 4.500.000 | Rp 6.000.000 | 14–21 hari kerja | 3x |
+| Revize Start (landing page) | Acara, promosi, atau yang baru mulai online | Rp 1.000.000 | Rp 1.500.000 | 3–5 hari kerja | 2x |
+| Revize Profil (company profile) — rekomendasi kami | Perusahaan, organisasi, komunitas, dan penyedia jasa | Rp 2.500.000 | Rp 3.500.000 | 7–14 hari kerja | 3x |
+| Revize Katalog (katalog + pesan via WhatsApp) | Toko, brand, atau komunitas yang menjual banyak produk | Rp 4.500.000 | Rp 6.000.000 | 14–21 hari kerja | 3x |
 | Revize Custom | Booking, pembayaran online, member, sistem khusus | Sesuai kebutuhan | Sesuai kebutuhan | Sesuai cakupan | Sesuai penawaran |
 
-Semua harga sudah termasuk domain, hosting, dan SSL tahun pertama. Waktu pengerjaan dihitung sejak materi (logo, foto, info usaha) lengkap.
+Semua harga sudah termasuk domain, hosting, dan SSL tahun pertama. Waktu pengerjaan dihitung sejak materi (logo, foto, dan info yang mau ditampilkan) lengkap.
 
 ## Penjelasan paket untuk orang awam
 
-Bayangkan website sebagai tempat usaha Anda di internet: buka 24 jam, bisa dikunjungi dari mana saja, dan bisa ditemukan orang lewat Google. Bagian ini menjelaskan setiap paket dengan bahasa sehari-hari, dan bisa dipakai saat menjelaskan ke calon klien.
+Bayangkan website sebagai rumah Anda di internet: buka 24 jam, bisa dikunjungi dari mana saja, dan bisa ditemukan orang lewat Google. Bagian ini menjelaskan setiap paket dengan bahasa sehari-hari, dan bisa dipakai saat menjelaskan ke calon klien.
 
 ### Istilah yang sering muncul
 
 | Istilah | Artinya | Ibaratnya |
 | --- | --- | --- |
-| Domain | Alamat website, misalnya kateringbusari.com | Alamat toko |
-| Hosting | Tempat file website disimpan supaya bisa dibuka kapan saja | Bangunan toko yang disewa |
-| SSL | Tanda gembok di samping alamat (https). Tanpa ini, browser menampilkan peringatan "tidak aman" | Kunci pintu toko |
+| Domain | Alamat website, misalnya namaanda.com | Alamat rumah |
+| Hosting | Tempat file website disimpan supaya bisa dibuka kapan saja | Bangunan yang disewa |
+| SSL | Tanda gembok di samping alamat (https). Tanpa ini, browser menampilkan peringatan "tidak aman" | Kunci pintu rumah |
 | Landing page | Website satu halaman panjang yang cukup di-scroll ke bawah | Brosur satu lembar |
-| Company profile | Website beberapa halaman (Beranda, Tentang, Layanan, Kontak, dan lainnya) | Ruang pamer kantor |
+| Company profile (atau profil organisasi) | Website beberapa halaman (Beranda, Tentang, Layanan, Kontak, dan lainnya) | Ruang pamer kantor |
 | Katalog online | Daftar produk lengkap dengan foto dan harga | Etalase toko |
-| SEO | Pengaturan supaya Google memahami isi website dan lebih mudah menampilkannya saat orang mencari | Papan nama toko yang jelas dan mudah dibaca |
-| Google Search Console | Layanan gratis dari Google untuk mendaftarkan dan memantau website | Mendaftarkan toko ke buku petunjuk |
+| SEO | Pengaturan supaya Google memahami isi website dan lebih mudah menampilkannya saat orang mencari | Papan nama yang jelas dan mudah dibaca |
+| Google Search Console | Layanan gratis dari Google untuk mendaftarkan dan memantau website | Mendaftarkan alamat ke buku petunjuk |
 | Dashboard | Halaman khusus pemilik untuk mengubah isi website sendiri, tanpa koding | Kunci etalase untuk mengganti barang sendiri |
 | Revisi | Permintaan perubahan sebelum website selesai, misalnya ganti warna, foto, atau susunan | Minta penjahit mengecilkan baju sebelum diambil |
 | Perawatan | Menjaga website tetap online, aman, dan isinya diperbarui | Servis rutin kendaraan |
 
 ### Revize Start: brosur digital
 
-Satu halaman yang menjawab tiga pertanyaan calon pelanggan: "Usaha ini jual apa?", "Kenapa harus pilih di sini?", dan "Bagaimana cara pesan?". Pengunjung tinggal scroll, lalu menekan tombol WhatsApp.
+Satu halaman yang menjawab tiga pertanyaan pengunjung: "Ini tentang apa?", "Kenapa saya perlu tertarik?", dan "Bagaimana cara menghubungi atau ikut?". Pengunjung tinggal scroll, lalu menekan tombol WhatsApp.
 
-- **Cocok untuk:** usaha yang baru mulai, menjual satu produk atau jasa utama, atau butuh halaman tujuan untuk iklan Instagram.
-- **Contoh:** jasa servis AC, les privat, bengkel motor, penjual kue ulang tahun.
-- **Yang Anda dapat:** halaman dengan tampilan sesuai warna dan logo usaha Anda, tombol chat WhatsApp, peta lokasi, alamat website sendiri selama 1 tahun, dan website terdaftar di Google.
+- **Cocok untuk:** acara, promosi satu produk atau jasa, yang baru mulai online, atau yang butuh halaman tujuan untuk iklan Instagram.
+- **Contoh:** seminar atau lomba, pembukaan anggota baru komunitas, peluncuran produk, jasa perorangan.
+- **Yang Anda dapat:** halaman dengan tampilan sesuai warna dan logo Anda, tombol chat WhatsApp, peta lokasi, alamat website sendiri selama 1 tahun, dan website terdaftar di Google.
 - **Yang tidak termasuk:** halaman tambahan dan dashboard. Kalau ingin mengubah isi setelah online, Revize yang mengerjakannya.
-- **Yang perlu Anda siapkan:** logo (kalau ada), 5–10 foto usaha atau produk, daftar layanan dan harga, nomor WhatsApp, dan alamat.
+- **Yang perlu Anda siapkan:** logo (kalau ada), 5–10 foto kegiatan atau produk, info utama (misalnya jadwal, layanan, atau harga), nomor WhatsApp, dan lokasi.
 
 ### Revize Profil: ruang pamer digital
 
-Website beberapa halaman yang membuat usaha Anda terlihat resmi dan bisa dipercaya. Calon pelanggan bisa membaca siapa Anda, apa saja layanannya, melihat hasil kerja, dan menemukan jawaban pertanyaan umum sebelum menghubungi.
+Website beberapa halaman yang membuat Anda terlihat resmi dan bisa dipercaya. Pengunjung bisa membaca siapa Anda, apa saja layanan atau kegiatannya, melihat hasil kerja, dan menemukan jawaban pertanyaan umum sebelum menghubungi.
 
-- **Cocok untuk:** usaha jasa yang sering ditanya "ada contohnya?" atau "usahanya sudah lama?", atau yang ingin bekerja sama dengan kantor dan instansi.
-- **Contoh:** katering acara, salon dan klinik kecantikan, jasa renovasi, percetakan, laundry dengan antar-jemput.
+- **Cocok untuk:** perusahaan, organisasi, komunitas, dan penyedia jasa yang sering ditanya "ini siapa?" atau "ada contohnya?", atau yang ingin bekerja sama dengan mitra, sponsor, dan instansi.
+- **Contoh:** perusahaan jasa, yayasan, organisasi mahasiswa, komunitas hobi, studio.
 - **Yang Anda dapat:** semua isi Start, ditambah hingga 6 halaman, bantuan menyusun kata-kata di website, form kontak yang langsung masuk ke email, pengaturan supaya tiap halaman mudah ditemukan Google, dan laporan jumlah pengunjung. Gratis perawatan 1 bulan pertama.
-- **Yang perlu Anda siapkan:** sama seperti Start, ditambah cerita singkat usaha (sejak kapan, keunggulannya), dan foto hasil kerja atau acara yang pernah ditangani.
+- **Yang perlu Anda siapkan:** sama seperti Start, ditambah cerita singkat tentang Anda (sejak kapan, apa yang membedakan), dan foto hasil kerja atau kegiatan.
 
 ### Revize Katalog: etalase toko dengan pelayan WhatsApp
 
@@ -60,29 +62,29 @@ Website yang menampilkan semua produk Anda seperti etalase, dan cara memesannya 
 
 1. Pembeli membuka katalog dan melihat produk berdasarkan kategori.
 2. Pembeli menekan tombol "Pesan via WhatsApp" di produk yang diinginkan.
-3. WhatsApp terbuka dengan pesan yang sudah terisi, misalnya "Halo, saya mau pesan Nasi Kotak Ayam Bakar (Rp 25.000)".
+3. WhatsApp terbuka dengan pesan yang sudah terisi, misalnya "Halo, saya mau pesan Kaos Hitam ukuran L (Rp 85.000)".
 4. Anda membalas dan memproses pesanan seperti biasa.
 
-- **Cocok untuk:** usaha dengan banyak produk yang sering ditanya "ada menu apa saja?" atau "harganya berapa?".
-- **Contoh:** katering dengan banyak menu, toko kue, butik dan fashion, toko oleh-oleh, toko bangunan kecil.
+- **Cocok untuk:** toko, brand, atau komunitas dengan banyak produk yang sering ditanya "ada apa saja?" atau "harganya berapa?".
+- **Contoh:** toko fashion, kuliner, kerajinan, merchandise komunitas, distributor.
 - **Yang Anda dapat:** semua isi Profil, ditambah katalog hingga 50 produk, pencarian produk, dan dashboard untuk menambah atau mengubah produk, harga, dan foto sendiri lewat HP atau laptop. Ada pelatihan singkat cara memakainya, dan gratis perawatan 2 bulan pertama.
 - **Yang perlu Anda siapkan:** daftar produk berisi nama, harga, deskripsi singkat, dan foto per produk.
 
 ### Revize Custom: dibuat sesuai kebutuhan khusus
 
-Untuk fitur yang tidak ada di paket biasa, misalnya pelanggan bisa booking jadwal sendiri, membayar langsung di website, atau punya akun member. Karena setiap kebutuhan berbeda, harganya ditentukan setelah konsultasi dan diberikan dalam penawaran tertulis.
+Untuk fitur yang tidak ada di paket biasa, misalnya pengunjung bisa booking jadwal, daftar jadi anggota, atau membayar langsung di website. Karena setiap kebutuhan berbeda, harganya ditentukan setelah konsultasi dan diberikan dalam penawaran tertulis.
 
 ### Perawatan bulanan: servis rutin website
 
-Setelah website online, ada biaya tahunan untuk alamat (domain) dan tempat penyimpanan (hosting), seperti membayar sewa toko. Anda bisa membayarnya per tahun, atau memilih paket perawatan:
+Setelah website online, ada biaya tahunan untuk alamat (domain) dan tempat penyimpanan (hosting), seperti membayar sewa tempat. Anda bisa membayarnya per tahun, atau memilih paket perawatan:
 
-- **Rawat Dasar:** Revize mengurus perpanjangan alamat dan tempat website, memastikan website tetap bisa dibuka setiap hari, membuat cadangan data, dan mengerjakan 1 perubahan kecil per bulan, misalnya ganti harga atau foto.
+- **Rawat Dasar:** Revize mengurus perpanjangan alamat dan tempat website, memastikan website tetap bisa dibuka setiap hari, membuat cadangan data, dan mengerjakan 1 perubahan kecil per bulan, misalnya ganti teks atau foto.
 - **Rawat Plus:** semua isi Rawat Dasar, ditambah hingga 4 perubahan per bulan, laporan jumlah pengunjung, dan balasan lebih cepat.
 
 ### Bingung memilih?
 
 - Baru mulai, ingin cepat online, dan dana terbatas → **Start**
-- Usaha jasa yang ingin terlihat profesional dan dipercaya → **Profil**
+- Ingin memperkenalkan perusahaan, organisasi, atau komunitas secara lengkap → **Profil**
 - Punya banyak produk dan pesanan lewat WhatsApp → **Katalog**
 - Butuh booking, pembayaran online, atau fitur khusus → **Custom**
 
@@ -116,10 +118,10 @@ Setiap paket dibuat custom (bukan template), cepat dibuka di HP, dan memakai gay
 
 ### Revize Start — Landing Page (Rp 1.000.000 harga perkenalan, normal Rp 1.500.000)
 
-Satu halaman yang fokus mengajak pengunjung menghubungi via WhatsApp. Cocok untuk usaha baru, promosi satu produk, atau tujuan iklan Instagram/Google.
+Satu halaman yang fokus mengajak pengunjung menghubungi via WhatsApp. Cocok untuk acara, promosi, yang baru mulai online, atau tujuan iklan Instagram/Google.
 
 - 1 halaman, hingga 7 section (hero, layanan/produk unggulan, keunggulan, galeri, testimoni bila ada, lokasi, CTA)
-- Desain custom sesuai warna dan logo usaha, animasi ringan
+- Desain custom sesuai warna dan logo klien, animasi ringan
 - Tombol WhatsApp dengan pesan otomatis, Google Maps, tautan media sosial
 - SEO dasar (judul, deskripsi, gambar saat dibagikan) + daftar ke Google Search Console
 - Domain .com atau .my.id, hosting, dan SSL 1 tahun
@@ -128,7 +130,7 @@ Satu halaman yang fokus mengajak pengunjung menghubungi via WhatsApp. Cocok untu
 
 ### Revize Profil — Company Profile (Rp 2.500.000 harga perkenalan, normal Rp 3.500.000) — rekomendasi kami
 
-Website beberapa halaman untuk usaha jasa yang perlu terlihat kredibel di mata calon pelanggan, mitra, atau tender.
+Website beberapa halaman untuk perusahaan, organisasi, komunitas, atau penyedia jasa yang perlu terlihat kredibel di mata pengunjung, mitra, sponsor, atau tender.
 
 - Hingga 6 halaman: Beranda, Tentang, Layanan/Produk, Portofolio/Galeri, FAQ, Kontak
 - Semua isi Revize Start, ditambah:
@@ -142,7 +144,7 @@ Website beberapa halaman untuk usaha jasa yang perlu terlihat kredibel di mata c
 
 ### Revize Katalog — Katalog Online + Pesan via WhatsApp (Rp 4.500.000 harga perkenalan, normal Rp 6.000.000)
 
-Untuk usaha dengan banyak produk (kuliner, fashion, katering, toko). Pembeli memilih produk lalu memesan lewat WhatsApp, tanpa perlu payment gateway.
+Untuk toko, brand, atau komunitas yang menjual banyak produk. Pembeli memilih produk lalu memesan lewat WhatsApp, tanpa perlu payment gateway.
 
 - Semua isi Revize Profil, ditambah:
 - Katalog hingga 50 produk dengan kategori, pencarian, dan halaman detail produk
@@ -158,7 +160,7 @@ Untuk kebutuhan di luar paket: sistem booking/reservasi, pembayaran online (paym
 
 ### Website Ucapan (Rp 99.000 harga promo, normal Rp 149.000)
 
-Paket personal, bukan untuk usaha: kado berupa website untuk orang tersayang. Bisa untuk ulang tahun, anniversary, wisuda, hari ibu, dan momen lain. Tidak masuk tabel perbandingan.
+Paket personal: kado berupa website untuk orang tersayang. Bisa untuk ulang tahun, anniversary, wisuda, hari ibu, dan momen lain. Tidak masuk tabel perbandingan.
 
 - Halaman ucapan dengan nama dan foto, galeri foto kenangan, musik latar, hitung mundur ke hari spesialnya
 - Link pribadi yang tinggal dikirim lewat WhatsApp
@@ -198,7 +200,7 @@ Ketentuan yang ditulis terbuka di halaman /layanan membuat calon klien lebih yak
 
 **Revisi:** satu revisi = satu kumpulan masukan yang dikirim sekaligus. Revisi di luar jatah atau perubahan konsep dari awal dihitung terpisah.
 
-**Waktu pengerjaan:** dihitung sejak materi lengkap (logo, foto, info usaha). Kalau materi belum ada, Revize bisa membantu lewat add-on.
+**Waktu pengerjaan:** dihitung sejak materi lengkap (logo, foto, dan info yang mau ditampilkan). Kalau materi belum ada, Revize bisa membantu lewat add-on.
 
 **Kepemilikan:** domain didaftarkan atas nama klien, dan kode website diserahkan ke klien setelah lunas.
 
@@ -233,10 +235,10 @@ Add-on membuat harga paket utama tetap rendah, sementara klien bisa menambah ses
 | Copywriting penuh | Rp 500.000 | Teks semua halaman ditulis Revize dari wawancara singkat |
 | Desain logo | Rp 750.000 | 2 konsep, 2x revisi, file siap pakai |
 | Paket identitas brand | Rp 1.500.000 | Logo + palet warna + font + panduan singkat |
-| Setup Google Business Profile | Rp 250.000 | Usaha muncul di Google Maps dengan info lengkap |
-| Setup email bisnis (Google Workspace / Microsoft 365) | Rp 250.000 | Langganan dibayar klien langsung ke penyedia |
+| Setup Google Business Profile | Rp 250.000 | Profil klien muncul di Google Maps dengan info lengkap |
+| Setup email dengan alamat sendiri (Google Workspace / Microsoft 365) | Rp 250.000 | Langganan dibayar klien langsung ke penyedia |
 | Multi-bahasa (Indonesia + Inggris) | Rp 1.500.000 | Terjemahan disediakan klien atau dihitung terpisah |
-| Sistem booking / reservasi sederhana | Mulai Rp 2.500.000 | Untuk salon, klinik, kursus |
+| Sistem booking / reservasi sederhana | Mulai Rp 2.500.000 | Untuk layanan, kelas, atau konsultasi |
 | Pembayaran online (payment gateway) | Mulai Rp 3.000.000 | Biaya transaksi gateway ditanggung klien |
 | Revisi tambahan | Rp 150.000 / revisi | Di luar jatah paket |
 | Pengerjaan kilat | +30% dari harga paket | Waktu dipangkas sekitar setengah |
@@ -256,9 +258,9 @@ Klien yang memilih Rawat Dasar atau Rawat Plus tidak perlu membayar biaya perpan
 
 Halaman /layanan sebaiknya disusun dari "pilih paket" ke "yakin" ke "hubungi", dengan 10 section berurutan. Gaya visual mengikuti beranda (violet, lime, garis lengkung, animasi GSAP).
 
-1. **Hero layanan** (latar violet): judul seperti "Website yang bikin usaha Anda dipercaya, dengan harga jelas sejak awal", satu kalimat penjelas, tombol "Konsultasi gratis" dan "Lihat paket".
+1. **Hero layanan** (latar violet): judul seperti "Website yang bikin Anda dipercaya", satu kalimat penjelas, tombol "Konsultasi gratis" dan "Lihat paket".
 2. **Kartu paket** (cream): 3 kartu Start, Profil, Katalog dengan harga, 5–6 poin utama, dan tombol "Pilih paket ini" yang membuka WhatsApp dengan nama paket di pesannya. Kartu Profil diberi label "Rekomendasi kami". Di bawahnya satu kartu lebar untuk Custom.
-3. **Paket mana yang cocok?**: panduan singkat 3 baris ("Baru mulai dan butuh cepat → Start", "Usaha jasa yang ingin terlihat kredibel → Profil", "Punya banyak produk → Katalog").
+3. **Paket mana yang cocok?**: panduan singkat 3 baris ("Baru mulai dan butuh cepat → Start", "Ingin memperkenalkan perusahaan, organisasi, atau komunitas → Profil", "Punya banyak produk → Katalog").
 4. **Tabel perbandingan fitur**: tabel dari bagian Perbandingan fitur di dokumen ini. Di HP, tabel bisa digeser ke samping, atau diganti dengan akordeon per paket.
 5. **Selalu termasuk**: deretan ikon (domain, hosting, SSL, tampil rapi di HP, WhatsApp, SEO dasar, kode milik Anda).
 6. **Add-on**: daftar ringkas dengan harga "mulai dari".
