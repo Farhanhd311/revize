@@ -13,7 +13,7 @@ Hal yang masih ditandai `[...]` perlu diisi sebelum peluncuran. Daftarnya ada di
 
 ## 1. Ringkasan
 
-Revize adalah creative agency yang membuat website dan identitas brand untuk UMKM. Website ini adalah etalase utama agency: menjelaskan layanan, menunjukkan kualitas kerja, dan mengubah pengunjung menjadi calon klien yang menghubungi lewat WhatsApp atau form.
+Revize adalah creative agency yang membuat website dan identitas brand untuk bisnis, organisasi, dan komunitas. Website ini adalah etalase utama agency: menjelaskan layanan, menunjukkan kualitas kerja, dan mengubah pengunjung menjadi calon klien yang menghubungi lewat WhatsApp atau form.
 
 Website ini sekaligus menjadi **portofolio pertama** yang dilihat calon klien. Kualitas tampilan, kecepatan, dan animasinya harus mencerminkan kualitas jasa yang dijual.
 
@@ -21,28 +21,32 @@ Website ini sekaligus menjadi **portofolio pertama** yang dilihat calon klien. K
 
 ## 2. Masalah dan tujuan
 
-**Masalah yang dihadapi calon klien (pemilik UMKM):**
-- Usahanya ramai secara offline atau di Instagram, tapi belum punya website sendiri.
-- Sulit ditemukan di Google, informasi harga dan layanan tersebar di chat WhatsApp.
+**Masalah yang dihadapi calon klien (bisnis, organisasi, komunitas, atau panitia acara):**
+- Kegiatannya ramai secara offline atau di Instagram, tapi belum punya website sendiri.
+- Sulit ditemukan di Google, informasi penting (layanan, harga, jadwal, cara bergabung) tersebar di chat WhatsApp.
 - Ragu memakai jasa web karena takut mahal, ribet, atau hasilnya tidak jelas.
 
 **Tujuan website:**
-1. Menjelaskan layanan dan paket dengan bahasa yang mudah dipahami pemilik UMKM.
+1. Menjelaskan layanan dan paket dengan bahasa yang mudah dipahami orang awam.
 2. Membangun kepercayaan lewat portofolio, proses kerja yang jelas, dan tampilan profesional.
 3. Menghasilkan prospek (leads) lewat WhatsApp dan form kontak.
-4. Mudah ditemukan di Google untuk kata kunci lokal (misalnya "jasa pembuatan website UMKM Jakarta").
+4. Mudah ditemukan di Google untuk kata kunci lokal (misalnya "jasa pembuatan website Jakarta").
 
 ---
 
 ## 3. Target pengguna
 
-**Persona utama: Pemilik UMKM**
-- Usia 25–50 tahun, mengelola usaha kuliner, salon, laundry, bengkel, katering, toko, atau jasa lain.
+**Persona utama: Pemilik bisnis**
+- Usia 25–50 tahun, mengelola toko, jasa, brand, atau perusahaan, dari UMKM sampai skala besar.
 - Mengakses dari ponsel (perkiraan 80% atau lebih).
-- Tidak paham istilah teknis. Yang dipedulikan: berapa biayanya, berapa lama, dan apa untungnya untuk usaha.
+- Tidak paham istilah teknis. Yang dipedulikan: berapa biayanya, berapa lama, dan apa manfaatnya.
 - Datang dari: Google, Instagram, rekomendasi, atau pesan penawaran dari Revize.
 
-**Persona kedua: Pengambil keputusan di bisnis menengah**
+**Persona kedua: Pengurus organisasi, komunitas, atau panitia acara**
+- Ingin memperkenalkan kegiatan, menjawab pertanyaan yang berulang, dan terlihat resmi di mata anggota, peserta, atau mitra.
+- Keputusan dan anggaran sering dibahas bersama, jadi butuh biaya dan jadwal yang tertulis jelas.
+
+**Persona ketiga: Pengambil keputusan di bisnis menengah**
 - Membandingkan beberapa agency. Melihat portofolio dan proses kerja secara detail.
 
 ---
@@ -90,12 +94,12 @@ Urutan section:
 
 1. **Header**: logo, menu (Layanan, Portofolio, Tentang, Kontak), tombol "Konsultasi gratis" (lime). Di mobile: menu hamburger layar penuh.
 2. **Hero** (latar violet, motif garis lengkung plum):
-   - Label kecil: "Creative agency untuk UMKM".
-   - Judul besar dengan animasi teks per kata. Contoh: "Brand yang berani, website yang diingat."
+   - Label kecil: "Jasa pembuatan website".
+   - Judul besar dengan animasi teks per kata. Contoh: "Cerita Anda layak punya website sendiri."
    - Satu kalimat penjelas.
    - Dua tombol: "Mulai proyek" (WhatsApp, lime) dan "Lihat portofolio" (outline).
    - Elemen visual: oval/pill berisi cuplikan karya, bergerak pelan saat scroll.
-3. **Marquee**: teks berjalan berisi jenis usaha yang dilayani (Kuliner · Salon · Laundry · Katering · Bengkel · Toko Online). Bukan logo klien palsu.
+3. **Marquee**: teks berjalan "Rethink · Refine · Recreate" (arti nama Revize). Bukan logo klien palsu.
 4. **Layanan**: 3–4 kartu (Website Company Profile, Landing Page, Katalog Online, Branding & Logo). Setiap kartu: ikon, judul, 1–2 kalimat manfaat, "Mulai dari Rp[HARGA]" atau "Hubungi untuk harga".
 5. **Portofolio unggulan**: 3 proyek terbaik, kartu besar dengan gambar dalam frame oval/rounded, tautan ke detail.
 6. **Proses kerja**: 4 langkah bernomor (Konsultasi → Desain → Pengembangan → Online & dukungan), dengan perkiraan durasi.
@@ -129,14 +133,14 @@ summary: "Satu kalimat ringkasan"
 ```
 
 ### 6.4 Tentang `/tentang`
-- Cerita singkat agency dan alasan fokus ke UMKM.
+- Cerita singkat agency dan siapa saja yang dilayani (bisnis, organisasi, komunitas).
 - Nilai kerja (3 poin).
 - Profil pemilik / tim (foto, nama, peran).
 - CTA.
 
 ### 6.5 Kontak `/kontak`
 - Tombol WhatsApp besar (utama).
-- Form: nama, nama usaha, jenis usaha (pilihan), nomor WhatsApp, kebutuhan (pilihan layanan), pesan. Validasi di sisi klien, pesan sukses dan gagal yang jelas, perlindungan spam (honeypot Web3Forms).
+- Form: nama, nama bisnis/organisasi/komunitas (opsional), nomor WhatsApp, kebutuhan (pilihan layanan), pesan. Validasi di sisi klien, pesan sukses dan gagal yang jelas, perlindungan spam (honeypot Web3Forms).
 - Email, Instagram, jam operasional, area layanan.
 
 ### 6.6 404
@@ -212,7 +216,7 @@ summary: "Satu kalimat ringkasan"
 - Smooth scroll Lenis di seluruh halaman.
 - Efek React Bits yang dipakai di beranda:
   - **Threads** (efek berat #1): background hero berupa garis lengkung mengalir, warna plum dan lime di atas violet, bereaksi pada mouse. Fallback: SVG garis lengkung statis.
-  - **CurvedLoop** (efek berat #2): marquee teks di jalur melengkung, berisi jenis usaha yang dilayani.
+  - **CurvedLoop** (efek berat #2): marquee teks di jalur melengkung, "Rethink · Refine · Recreate".
   - **CircularText** (ringan): lencana berputar "REVIZE • CREATIVE AGENCY •" di hero.
   - **Magnet** (ringan): tombol CTA utama di hero dan tombol WhatsApp di CTA penutup.
   - **ScrollReveal** (ringan): judul section Layanan.

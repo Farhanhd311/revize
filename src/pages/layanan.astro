@@ -31,19 +31,19 @@ const icons = {
 
 const t = {
   id: {
-    title: "Paket Jasa Pembuatan Website Bisnis — Revize",
-    description: "Empat paket website untuk bisnis: landing page, company profile, katalog online, dan custom. Sudah termasuk alamat website tahun pertama. Konsultasi gratis.",
+    title: "Paket Jasa Pembuatan Website — Revize",
+    description: "Empat paket website untuk bisnis, organisasi & komunitas: landing page, company profile, katalog online, dan custom. Termasuk domain tahun 1. Konsultasi gratis.",
     heroLabel: "Paket jasa pembuatan website",
     heroLead: "Pilih dari tiga paket: Start, Profil, atau Katalog. Biayanya jelas sejak awal, dan alamat website tahun pertama sudah termasuk. Butuh fitur khusus? Kami buatkan sesuai kebutuhan.",
-    heroTitle: ["Website yang bikin bisnis Anda ", "dipercaya", "."],
-    consultMsg: "Halo Revize, saya mau konsultasi gratis soal paket website untuk bisnis saya.",
+    heroTitle: ["Website yang bikin Anda ", "dipercaya", "."],
+    consultMsg: "Halo Revize, saya mau konsultasi gratis soal paket website.",
     consult: "Konsultasi gratis",
     seePackages: "Lihat paket",
     chooseLabel: "Bingung memilih?",
     chooseTitle: "Paket mana yang cocok untuk Anda?",
     choose: [
       { when: "Baru mulai, ingin cepat online, dan dana terbatas", pick: "Revize Start" },
-      { when: "Bisnis jasa yang ingin terlihat profesional dan dipercaya", pick: "Revize Profil" },
+      { when: "Ingin memperkenalkan perusahaan, organisasi, atau komunitas secara lengkap", pick: "Revize Profil" },
       { when: "Punya banyak produk dan pesanan lewat WhatsApp", pick: "Revize Katalog" },
       { when: "Butuh booking, pembayaran online, atau fitur khusus", pick: "Revize Custom" },
     ],
@@ -51,11 +51,11 @@ const t = {
     includedLabel: "Di semua paket",
     includedTitle: "Yang selalu Anda dapat",
     included: [
-      { title: "Alamat website sendiri", body: "Domain, misalnya namabisnis.com.", icon: icons.globe },
+      { title: "Alamat website sendiri", body: "Domain, misalnya namaanda.com.", icon: icons.globe },
       { title: "Tempat website disimpan", body: "Hosting, supaya website bisa dibuka 24 jam.", icon: icons.server },
       { title: "Gembok keamanan", body: "SSL, supaya tidak muncul peringatan \"tidak aman\".", icon: icons.lock },
       { title: "Tampil rapi di HP", body: "Nyaman dibuka di HP maupun laptop.", icon: icons.phone },
-      { title: "Tombol WhatsApp", body: "Pelanggan bisa langsung chat Anda.", icon: icons.chat },
+      { title: "Tombol WhatsApp", body: "Pengunjung bisa langsung chat Anda.", icon: icons.chat },
       { title: "Terdaftar di Google", body: "Pengaturan dasar supaya lebih mudah ditemukan.", icon: icons.search },
       { title: "Website milik Anda", body: "Alamat atas nama Anda, file diserahkan setelah lunas.", icon: icons.key },
       { title: "Konsultasi gratis", body: "Ngobrol dulu sebelum memutuskan.", icon: icons.talk },
@@ -75,7 +75,7 @@ const t = {
     ask: "Tanya harga paket ini",
     renewLabel: SHOW_PRICES ? "Ditulis terbuka" : "Biaya tahunan",
     renewTitle: "Biaya setelah tahun pertama",
-    renewLead: "Tiap tahun ada biaya perpanjangan alamat dan tempat website, seperti sewa toko. Isinya:",
+    renewLead: "Tiap tahun ada biaya perpanjangan alamat dan tempat website, seperti sewa tempat. Isinya:",
     renewItems: ["Alamat website", "Tempat penyimpanan", "Gembok keamanan", "Pengecekan rutin"],
     renewSr: "Biaya perpanjangan per tahun",
     withDomain: (ext: string) => `Dengan alamat ${ext}`,
@@ -92,11 +92,11 @@ const t = {
         q: "Berapa biaya setelah tahun pertama?",
         a: SHOW_PRICES
           ? `${renewals} per tahun, tergantung alamat website yang Anda pilih. Biaya ini dibayar penuh di awal, tanpa DP. Kalau Anda ambil paket perawatan, biaya ini sudah termasuk.`
-          : "Ada biaya perpanjangan tiap tahun untuk alamat dan tempat website, seperti sewa toko. Besarnya kami tulis di penawaran sejak awal. Kalau Anda ambil paket perawatan, biaya ini sudah termasuk.",
+          : "Ada biaya perpanjangan tiap tahun untuk alamat dan tempat website, seperti sewa tempat. Besarnya kami tulis di penawaran sejak awal. Kalau Anda ambil paket perawatan, biaya ini sudah termasuk.",
       },
       {
         q: "Apa bedanya biaya perpanjangan dengan paket perawatan?",
-        a: "Biaya perpanjangan itu seperti sewa toko: supaya alamat dan tempat website tetap aktif. Paket perawatan lebih lengkap: sewa itu sudah termasuk, ditambah pengecekan rutin, cadangan data, dan perubahan isi tiap bulan.",
+        a: "Biaya perpanjangan itu seperti sewa tempat: supaya alamat dan tempat website tetap aktif. Paket perawatan lebih lengkap: sewa itu sudah termasuk, ditambah pengecekan rutin, cadangan data, dan perubahan isi tiap bulan.",
       },
       ...(SHOW_PRICES && INTRO_PRICING
         ? [{
@@ -123,19 +123,19 @@ const t = {
     ],
   },
   en: {
-    title: "Website Packages for Businesses — Revize",
-    description: "Four website packages for businesses: landing page, company profile, online catalog, and custom. First-year domain included. Free consultation.",
+    title: "Website Design Packages — Revize",
+    description: "Website packages for businesses, organizations & communities: landing page, company profile, online catalog, and custom. Domain included. Free consultation.",
     heroLabel: "Website design packages",
     heroLead: "Choose from three packages: Start, Profile, or Catalog. The cost is clear from day one, and your website address for the first year is included. Need special features? We'll build them to fit.",
-    heroTitle: ["A website that makes your business ", "trusted", "."],
-    consultMsg: "Hi Revize, I'd like a free consultation about a website package for my business.",
+    heroTitle: ["A website that makes people ", "trust you", "."],
+    consultMsg: "Hi Revize, I'd like a free consultation about a website package.",
     consult: "Free consultation",
     seePackages: "See packages",
     chooseLabel: "Not sure which one?",
     chooseTitle: "Which package suits you?",
     choose: [
       { when: "Just starting out, want to be online fast, on a tight budget", pick: "Revize Start" },
-      { when: "A service business that wants to look professional and trusted", pick: "Revize Profile" },
+      { when: "Want to fully introduce your company, organization, or community", pick: "Revize Profile" },
       { when: "Lots of products, with orders coming in through WhatsApp", pick: "Revize Catalog" },
       { when: "Need booking, online payments, or special features", pick: "Revize Custom" },
     ],
@@ -143,11 +143,11 @@ const t = {
     includedLabel: "In every package",
     includedTitle: "What you always get",
     included: [
-      { title: "Your own website address", body: "A domain, for example yourbusiness.com.", icon: icons.globe },
+      { title: "Your own website address", body: "A domain, for example yourname.com.", icon: icons.globe },
       { title: "A home for your website", body: "Hosting, so your website is open 24 hours a day.", icon: icons.server },
       { title: "Security padlock", body: "SSL, so visitors never see a \"not secure\" warning.", icon: icons.lock },
       { title: "Looks great on phones", body: "Comfortable to open on a phone or a laptop.", icon: icons.phone },
-      { title: "WhatsApp button", body: "Customers can chat with you right away.", icon: icons.chat },
+      { title: "WhatsApp button", body: "Visitors can chat with you right away.", icon: icons.chat },
       { title: "Listed on Google", body: "Basic setup so you're easier to find.", icon: icons.search },
       { title: "The website is yours", body: "The address is in your name, and the files are yours once paid in full.", icon: icons.key },
       { title: "Free consultation", body: "Talk it through before you decide.", icon: icons.talk },
@@ -167,7 +167,7 @@ const t = {
     ask: "Ask about this price",
     renewLabel: SHOW_PRICES ? "Out in the open" : "Yearly costs",
     renewTitle: "Costs after the first year",
-    renewLead: "Each year there's a renewal fee for your website address and hosting, like rent for a shop. It covers:",
+    renewLead: "Each year there's a renewal fee for your website address and hosting, like paying rent. It covers:",
     renewItems: ["Website address", "Hosting", "Security padlock", "Regular checks"],
     renewSr: "Yearly renewal cost",
     withDomain: (ext: string) => `With a ${ext} address`,
@@ -184,7 +184,7 @@ const t = {
         q: "How much does it cost after the first year?",
         a: SHOW_PRICES
           ? `${renewals} per year, depending on the website address you choose. It is paid in full upfront, with no deposit. If you take a maintenance plan, this cost is already included.`
-          : "There's a yearly renewal fee for your website address and hosting, like rent for a shop. We put the amount in your quote from the start. If you take a maintenance plan, this cost is already included.",
+          : "There's a yearly renewal fee for your website address and hosting, like paying rent. We put the amount in your quote from the start. If you take a maintenance plan, this cost is already included.",
       },
       {
         q: "What's the difference between the renewal fee and a maintenance plan?",
@@ -221,7 +221,7 @@ const serviceSchema = origin
   ? [
       {
         "@type": "Service",
-        name: lang === "id" ? "Jasa Pembuatan Website Bisnis" : "Business Website Design",
+        name: lang === "id" ? "Jasa Pembuatan Website" : "Website Design",
         provider: { "@id": `${origin}/#organization` },
         areaServed: { "@type": "Country", name: "Indonesia" },
         url: new URL(Astro.url.pathname, Astro.site).href,
