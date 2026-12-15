@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/layout/Button.astro";
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan — Revize"
+  description="Halaman yang Anda cari tidak ditemukan atau sudah dipindahkan. Kembali ke beranda Revize atau lihat paket website kami."
+  headerTone="dark"
+  noindex
+>
+  <section class="relative isolate flex min-h-[85dvh] items-center overflow-hidden bg-violet pt-28 pb-20 text-cream md:pt-36">
+    <svg
+      class="absolute inset-0 -z-10 size-full text-plum"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="44"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M-120 720C260 420 640 1020 1000 640S1400 360 1560 470" />
+      <path d="M860 -80C980 180 1180 260 1560 200" />
+    </svg>
+
+    <div class="mx-auto w-full max-w-7xl px-4 md:px-8">
+      <p class="inline-flex rounded-full border-2 border-cream/40 px-4 py-1.5 text-sm font-semibold">404</p>
+      <h1 class="mt-6 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-5xl md:text-7xl">
+        Halaman tidak <span class="text-lime">ditemukan</span>.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-cream/90 md:text-xl">
+        Link yang Anda buka mungkin sudah lama atau dipindahkan. Silakan kembali ke beranda atau lihat daftar paket website kami.
+      </p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+        <Button href="/" class="min-h-14 w-full px-8 text-lg sm:w-auto">Kembali ke beranda</Button>
+        <Button variant="outline" href="/layanan" class="min-h-14 w-full px-8 text-lg sm:w-auto">Lihat paket</Button>
+        <Button variant="outline" href="/en/" class="min-h-14 w-full px-8 text-lg sm:w-auto">English version</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

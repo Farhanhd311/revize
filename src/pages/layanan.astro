@@ -8,7 +8,7 @@ import Faq from "../components/sections/Faq.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
 import { waLink } from "../config";
 import { getPackages, SHOW_PRICES, INTRO_PRICING, rupiah } from "../data/packages";
-import { getLang } from "../i18n";
+import { getLang, href } from "../i18n";
 
 const lang = getLang(Astro.currentLocale);
 const { addons, care, fixedPackages, domains } = getPackages(lang);
@@ -32,7 +32,7 @@ const icons = {
 const t = {
   id: {
     title: "Paket Jasa Pembuatan Website — Revize",
-    description: "Empat paket website untuk bisnis, organisasi, dan komunitas: landing page, company profile, katalog online, dan custom. Sudah termasuk alamat website tahun pertama. Konsultasi gratis.",
+    description: "Empat paket website untuk bisnis, organisasi & komunitas: landing page, company profile, katalog online, dan custom. Termasuk domain tahun 1. Konsultasi gratis.",
     heroLabel: "Paket jasa pembuatan website",
     heroLead: "Pilih dari tiga paket: Start, Profil, atau Katalog. Biayanya jelas sejak awal, dan alamat website tahun pertama sudah termasuk. Butuh fitur khusus? Kami buatkan sesuai kebutuhan.",
     heroTitle: ["Website yang bikin Anda ", "dipercaya", "."],
@@ -124,7 +124,7 @@ const t = {
   },
   en: {
     title: "Website Design Packages — Revize",
-    description: "Four website packages for businesses, organizations, and communities: landing page, company profile, online catalog, and custom. Your own website address for the first year is included. Free consultation.",
+    description: "Website packages for businesses, organizations & communities: landing page, company profile, online catalog, and custom. Domain included. Free consultation.",
     heroLabel: "Website design packages",
     heroLead: "Choose from three packages: Start, Profile, or Catalog. The cost is clear from day one, and your website address for the first year is included. Need special features? We'll build them to fit.",
     heroTitle: ["A website that makes people ", "trust you", "."],
@@ -216,12 +216,60 @@ const t = {
   },
 }[lang];
 const consult = waLink(t.consultMsg);
+const origin = Astro.site?.origin;
+const serviceSchema = origin
+  ? [
+      {
+        "@type": "Service",
+        name: lang === "id" ? "Jasa Pembuatan Website" : "Website Design",
+        provider: { "@id": `${origin}/#organization` },
+        areaServed: { "@type": "Country", name: "Indonesia" },
+        url: new URL(Astro.url.pathname, Astro.site).href,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: lang === "id" ? "Paket Website Revize" : "Revize Website Packages",
+          itemListElement: fixedPackages.map((p) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: p.name,
+              description: p.body,
+            },
+            ...(SHOW_PRICES && (INTRO_PRICING ? p.introPrice : p.price)
+              ? {
+                  price: INTRO_PRICING ? p.introPrice : p.price,
+                  priceCurrency: "IDR",
+                }
+              : {}),
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: lang === "id" ? "Beranda" : "Home",
+            item: new URL(href(lang, "/"), Astro.site).href,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: lang === "id" ? "Layanan" : "Services",
+            item: new URL(Astro.url.pathname, Astro.site).href,
+          },
+        ],
+      },
+    ]
+  : undefined;
 ---
 
 <BaseLayout
   title={t.title}
   description={t.description}
   headerTone="dark"
+  jsonLd={serviceSchema}
 >
   <PageHero
     label={t.heroLabel}

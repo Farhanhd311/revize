@@ -1,17 +1,19 @@
-// Bilingual helpers. English is the default (unprefixed URLs), Indonesian lives under /id.
+// Bilingual helpers. Indonesian is the default (unprefixed URLs), English lives under /en.
 export type Lang = "id" | "en";
 export type L<T = string> = { id: T; en: T };
 
-export const getLang = (locale: string | undefined): Lang => (locale === "id" ? "id" : "en");
+export const getLang = (locale: string | undefined): Lang => (locale === "en" ? "en" : "id");
 
 // Pages that exist in both languages; anything else switches to the other language's home.
 const translated = ["/", "/layanan", "/tentang"];
 
-// "/layanan#bandingkan" -> "/id/layanan#bandingkan" for Indonesian
-export const href = (lang: Lang, path: string) => (lang === "id" ? `/id${path === "/" ? "/" : path}` : path);
+// "/layanan#bandingkan" -> "/en/layanan#bandingkan" for English
+export const href = (lang: Lang, path: string) => (lang === "en" ? `/en${path === "/" ? "/" : path}` : path);
 
-// Current URL without the /id prefix, e.g. "/id/layanan/" -> "/layanan"
-export const basePath = (pathname: string) => pathname.replace(/^\/id(?=\/|$)/, "").replace(/(.)\/$/, "$1") || "/";
+// Current URL without the /en prefix, e.g. "/en/layanan/" -> "/layanan"
+export const basePath = (pathname: string) => pathname.replace(/^\/en(?=\/|$)/, "").replace(/(.)\/$/, "$1") || "/";
+
+export const isTranslated = (pathname: string) => translated.includes(basePath(pathname));
 
 // Same page in the other language, for the language switcher
 export const switchHref = (pathname: string, to: Lang) => {

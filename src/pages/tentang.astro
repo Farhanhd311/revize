@@ -4,7 +4,7 @@ import Button from "../components/layout/Button.astro";
 import PageHero from "../components/sections/PageHero.astro";
 import ScrollReveal from "../components/react/ScrollReveal";
 import { site, waLink } from "../config";
-import { getLang } from "../i18n";
+import { getLang, href } from "../i18n";
 
 const lang = getLang(Astro.currentLocale);
 const icons = {
@@ -139,12 +139,33 @@ const arrow = "M7 17L17 7M9 7h8v8";
 
 // TODO: isi foto, nama, dan peran pemilik/tim (PRD 6.4). Section tim tampil otomatis setelah diisi.
 const team: { name: string; role: string }[] = [];
+
+const aboutSchema = Astro.site
+  ? {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: lang === "id" ? "Beranda" : "Home",
+          item: new URL(href(lang, "/"), Astro.site).href,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: lang === "id" ? "Tentang" : "About",
+          item: new URL(Astro.url.pathname, Astro.site).href,
+        },
+      ],
+    }
+  : undefined;
 ---
 
 <BaseLayout
   title={t.title}
   description={t.description}
   headerTone="dark"
+  jsonLd={aboutSchema}
 >
   <PageHero
     label={t.heroLabel}
