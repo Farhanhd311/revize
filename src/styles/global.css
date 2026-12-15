@@ -33,3 +33,9 @@
     overflow: hidden;
   }
 }
+
+/* SplitText masks crop at the line box, which cuts the tails of y, p, g: give them room without moving the layout */
+.word-mask {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}

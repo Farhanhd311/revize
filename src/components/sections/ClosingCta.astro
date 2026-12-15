@@ -52,10 +52,10 @@ const t = {
   // Same pattern as the hero, but scroll-triggered. No anti-flash guard needed: the section is off-screen at load.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.fonts.ready.then(() => {
-      const split = SplitText.create("[data-cta-title]", { type: "words", mask: "words" });
+      const split = SplitText.create("[data-cta-title]", { type: "words", mask: "words", wordsClass: "word" });
       gsap
         .timeline({ scrollTrigger: { trigger: "[data-cta]", start: "top 75%", once: true }, defaults: { ease: "expo.out" } })
-        .from(split.words, { yPercent: 110, duration: 1, stagger: 0.06 })
+        .from(split.words, { yPercent: 125, duration: 1, stagger: 0.06 })
         .from("[data-cta-fade]", { y: 24, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out" }, 0.3);
     });
   }
