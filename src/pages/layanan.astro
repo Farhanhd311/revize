@@ -275,7 +275,7 @@ const serviceSchema = origin
     label={t.heroLabel}
     lead={t.heroLead}
   >
-    {t.heroTitle[0]}<span class="text-lime">{t.heroTitle[1]}</span>{t.heroTitle[2]}
+    {t.heroTitle[0]}<span class="whitespace-nowrap"><span class="text-lime">{t.heroTitle[1]}</span>{t.heroTitle[2]}</span>
     <Fragment slot="actions">
       <Button href={consult} target="_blank" rel="noopener" class="min-h-14 w-full px-8 text-lg sm:w-auto">{t.consult}</Button>
       <Button variant="outline" href="#paket" class="min-h-14 w-full px-8 text-lg sm:w-auto">{t.seePackages}</Button>
