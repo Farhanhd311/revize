@@ -279,6 +279,19 @@ const addons: { name: L; note: L; price: number | L; from?: boolean; unit?: L }[
     price: 250_000,
   },
   {
+    // TODO: konfirmasi durasi video, jumlah revisi, dan siapa yang menyiapkan bahan (foto/klip).
+    name: { id: "Video iklan", en: "Advertising video" },
+    note: { id: "Video promosi untuk media sosial atau iklan online.", en: "A promotional video for social media or online ads." },
+    price: 199_000,
+    unit: { id: "/ video", en: "/ video" },
+  },
+  {
+    // TODO: konfirmasi batas jumlah produk.
+    name: { id: "Katalog di WhatsApp Business", en: "WhatsApp Business catalog" },
+    note: { id: "Produk Anda tampil langsung di profil WhatsApp. Terpisah dari katalog di website.", en: "Your products show right on your WhatsApp profile. Separate from the website catalog." },
+    price: 50_000,
+  },
+  {
     name: { id: "Dua bahasa", en: "Two languages" },
     note: { id: "Website dalam bahasa Indonesia dan Inggris.", en: "Your website in Indonesian and English." },
     price: 1_500_000,

@@ -237,6 +237,8 @@ Add-on membuat harga paket utama tetap rendah, sementara klien bisa menambah ses
 | Paket identitas brand | Rp 1.500.000 | Logo + palet warna + font + panduan singkat |
 | Setup Google Business Profile | Rp 250.000 | Profil klien muncul di Google Maps dengan info lengkap |
 | Setup email dengan alamat sendiri (Google Workspace / Microsoft 365) | Rp 250.000 | Langganan dibayar klien langsung ke penyedia |
+| Video iklan | Rp 199.000 / video | Untuk media sosial atau iklan online. TODO: durasi, revisi, dan siapa yang menyiapkan bahan |
+| Katalog di WhatsApp Business | Rp 50.000 | Terpisah dari katalog di website. TODO: batas jumlah produk |
 | Multi-bahasa (Indonesia + Inggris) | Rp 1.500.000 | Terjemahan disediakan klien atau dihitung terpisah |
 | Sistem booking / reservasi sederhana | Mulai Rp 2.500.000 | Untuk layanan, kelas, atau konsultasi |
 | Pembayaran online (payment gateway) | Mulai Rp 3.000.000 | Biaya transaksi gateway ditanggung klien |
