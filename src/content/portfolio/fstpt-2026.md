@@ -5,6 +5,7 @@ category: { id: "Website acara", en: "Event website" }
 year: 2026
 order: 1
 cover: "./fstpt-2026.png"
+url: "https://fstpt.unand.ac.id/en"
 coverAlt:
   id: "Halaman depan website FSTPT 2026: judul simposium, tujuan, kegiatan utama, sub-tema, pembicara utama, dan tanggal penting"
   en: "FSTPT 2026 home page: symposium title, objectives, main events, sub-themes, keynote speakers and key dates"
