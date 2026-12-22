@@ -6,6 +6,7 @@ export const getLang = (locale: string | undefined): Lang => (locale === "en" ? 
 
 // Pages that exist in both languages; anything else switches to the other language's home.
 const translated = ["/", "/layanan", "/portofolio", "/tentang"];
+const hasTranslation = (base: string) => translated.includes(base) || base.startsWith("/portofolio/");
 
 // "/layanan#bandingkan" -> "/en/layanan#bandingkan" for English
 export const href = (lang: Lang, path: string) => (lang === "en" ? `/en${path === "/" ? "/" : path}` : path);
@@ -13,12 +14,12 @@ export const href = (lang: Lang, path: string) => (lang === "en" ? `/en${path ==
 // Current URL without the /en prefix, e.g. "/en/layanan/" -> "/layanan"
 export const basePath = (pathname: string) => pathname.replace(/^\/en(?=\/|$)/, "").replace(/(.)\/$/, "$1") || "/";
 
-export const isTranslated = (pathname: string) => translated.includes(basePath(pathname));
+export const isTranslated = (pathname: string) => hasTranslation(basePath(pathname));
 
 // Same page in the other language, for the language switcher
 export const switchHref = (pathname: string, to: Lang) => {
   const base = basePath(pathname);
-  return href(to, translated.includes(base) ? base : "/");
+  return href(to, hasTranslation(base) ? base : "/");
 };
 
 // Deep-resolves every { id, en } leaf to one language, so data files can hold both side by side.

@@ -15,16 +15,18 @@ highlights:
   - { id: "Perkiraan kalori dengan kecerdasan buatan", en: "AI calorie estimates" }
   - { id: "Riwayat dan target harian", en: "History and daily targets" }
   - { id: "Akun pribadi, dua bahasa", en: "Personal accounts, two languages" }
+need:
+  - id: "Orang yang rutin berolahraga ingin tahu berapa kalori yang terbakar, tanpa alat khusus."
+    en: "People who exercise regularly want to know how many calories they burn, without special devices."
+  - id: "CaloriQ adalah proyek mata kuliah yang menjawab kebutuhan itu."
+    en: "CaloriQ is a course project that answers that need."
+built:
+  - id: "Formulir sederhana: isi usia, berat badan, durasi olahraga, dan detak jantung."
+    en: "A simple form: enter age, weight, workout duration and heart rate."
+  - id: "Perkiraan kalori dari model kecerdasan buatan yang dilatih dengan 15.000 data."
+    en: "Calorie estimates from an AI model trained on 15,000 records."
+  - id: "Riwayat, target harian, program olahraga, dan pencapaian."
+    en: "History, daily targets, workout programmes and achievements."
+  - id: "Akun pribadi, tersedia dalam bahasa Indonesia dan Inggris."
+    en: "Personal accounts, available in Indonesian and English."
 ---
-
-## Kebutuhan
-
-Orang yang rutin berolahraga ingin tahu berapa kalori yang terbakar, tanpa alat khusus.
-CaloriQ adalah proyek mata kuliah yang menjawab kebutuhan itu.
-
-## Yang kami buat
-
-- Formulir sederhana: isi usia, berat badan, durasi olahraga, dan detak jantung.
-- Perkiraan kalori dari model kecerdasan buatan yang dilatih dengan 15.000 data.
-- Riwayat, target harian, program olahraga, dan pencapaian.
-- Akun pribadi, tersedia dalam bahasa Indonesia dan Inggris.

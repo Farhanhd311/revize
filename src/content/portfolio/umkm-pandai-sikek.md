@@ -17,16 +17,18 @@ highlights:
   - { id: "Halaman profil tiap usaha", en: "A profile page for each business" }
   - { id: "Peta lokasi interaktif", en: "Interactive location map" }
   - { id: "Galeri foto produk", en: "Product photo gallery" }
+need:
+  - id: "Nagari Pandai Sikek di Tanah Datar, Sumatera Barat, terkenal dengan tenun songket dan ukiran kayu."
+    en: "Nagari Pandai Sikek in Tanah Datar, West Sumatra, is known for songket weaving and wood carving."
+  - id: "Banyak usaha lokalnya belum bisa ditemukan di internet. Website ini dibuat dalam program KKN Universitas Andalas."
+    en: "Many of its local businesses could not be found online. This website was built during a Universitas Andalas community service programme (KKN)."
+built:
+  - id: "Direktori usaha yang bisa dicari, dengan halaman profil untuk tiap usaha."
+    en: "A searchable business directory with a profile page for each business."
+  - id: "Peta interaktif agar pengunjung tahu letak setiap usaha."
+    en: "An interactive map so visitors know where each business is."
+  - id: "Galeri foto produk dan suasana nagari."
+    en: "A photo gallery of products and village life."
+  - id: "Tampilan bernuansa Minangkabau: merah marun, emas, dan huruf klasik."
+    en: "A Minangkabau-inspired look: maroon, gold and classic type."
 ---
-
-## Kebutuhan
-
-Nagari Pandai Sikek di Tanah Datar, Sumatera Barat, terkenal dengan tenun songket dan ukiran kayu.
-Banyak usaha lokalnya belum bisa ditemukan di internet. Website ini dibuat dalam program KKN Universitas Andalas.
-
-## Yang kami buat
-
-- Direktori usaha yang bisa dicari, dengan halaman profil untuk tiap usaha.
-- Peta interaktif agar pengunjung tahu letak setiap usaha.
-- Galeri foto produk dan suasana nagari.
-- Tampilan bernuansa Minangkabau: merah marun, emas, dan huruf klasik.

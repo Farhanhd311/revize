@@ -22,6 +22,9 @@ const portfolio = defineCollection({
       featured: z.boolean().default(false),
       summary: l,
       highlights: z.array(l),
+      // Case study lives in frontmatter (not the Markdown body) so it can be bilingual.
+      need: z.array(l), // paragraphs: "Kebutuhan"
+      built: z.array(l), // bullets: "Yang kami buat"
     }),
 });
 

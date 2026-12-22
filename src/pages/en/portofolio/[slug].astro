@@ -1,0 +1,15 @@
+---
+import { getCollection } from "astro:content";
+import Page from "../../portofolio/[slug].astro";
+
+// Same paths as the Indonesian page (getStaticPaths can't be re-exported from an .astro file).
+export async function getStaticPaths() {
+  const projects = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project, others: projects.filter((p) => p.id !== project.id) },
+  }));
+}
+---
+
+<Page {...Astro.props} />

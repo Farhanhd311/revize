@@ -15,16 +15,18 @@ highlights:
   - { id: "Unggah data sendiri", en: "Upload your own data" }
   - { id: "Grafik hasil yang mudah dibaca", en: "Easy-to-read result charts" }
   - { id: "Unduh hasil perkiraan", en: "Download the estimates" }
+need:
+  - id: "Data aktivitas fisik biasanya tersimpan dalam tabel panjang yang sulit dibaca."
+    en: "Physical activity data usually sits in long tables that are hard to read."
+  - id: "ForestCal adalah proyek mata kuliah yang memandu pengguna dari data mentah sampai hasil perkiraan."
+    en: "ForestCal is a course project that guides users from raw data to estimates."
+built:
+  - id: "Unggah data dalam file CSV, lalu bersihkan langsung di aplikasi."
+    en: "Upload data as a CSV file, then clean it right in the app."
+  - id: "Latih model perkiraan kalori tanpa menulis kode."
+    en: "Train a calorie estimation model without writing code."
+  - id: "Grafik perbandingan hasil perkiraan dengan data asli."
+    en: "Charts comparing the estimates with the real data."
+  - id: "Unduh hasil perkiraan untuk diolah lagi."
+    en: "Download the estimates for further work."
 ---
-
-## Kebutuhan
-
-Data aktivitas fisik biasanya tersimpan dalam tabel panjang yang sulit dibaca.
-ForestCal adalah proyek mata kuliah yang memandu pengguna dari data mentah sampai hasil perkiraan.
-
-## Yang kami buat
-
-- Unggah data dalam file CSV, lalu bersihkan langsung di aplikasi.
-- Latih model perkiraan kalori tanpa menulis kode.
-- Grafik perbandingan hasil perkiraan dengan data asli.
-- Unduh hasil perkiraan untuk diolah lagi.

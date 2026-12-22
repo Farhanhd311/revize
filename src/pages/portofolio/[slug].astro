@@ -1,10 +1,11 @@
 ---
-// Indonesian only: the English site links here too (case-study bodies are written in Indonesian).
-import { getCollection, render } from "astro:content";
+// Also rendered by src/pages/en/portofolio/[slug].astro for English.
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/layout/Button.astro";
 import BrowserFrame from "../../components/layout/BrowserFrame.astro";
 import { waLink } from "../../config";
+import { getLang, href, localize } from "../../i18n";
 
 export async function getStaticPaths() {
   const projects = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
@@ -15,50 +16,81 @@ export async function getStaticPaths() {
 }
 
 const { project, others } = Astro.props;
-const { title, client, concept, category, year, cover, coverAlt, url, summary, highlights } = project.data;
-const { Content } = await render(project);
+const lang = getLang(Astro.currentLocale);
+const d = localize(project.data, lang);
+const { title, client, url } = project.data;
+
+const t = {
+  id: {
+    meta: "Portofolio Revize",
+    back: "Semua portofolio",
+    concept: "Proyek konsep",
+    client: "Klien",
+    hint: "Gulir di dalam bingkai untuk melihat seluruh halaman.",
+    need: "Kebutuhan",
+    built: "Yang kami buat",
+    wa: `Halo Revize, saya mau website seperti proyek "${title}".`,
+    want: "Mau yang seperti ini",
+    visit: "Kunjungi website",
+    others: "Proyek lain",
+  },
+  en: {
+    meta: "Revize Portfolio",
+    back: "All projects",
+    concept: "Concept project",
+    client: "Client",
+    hint: "Scroll inside the frame to see the whole page.",
+    need: "The need",
+    built: "What we built",
+    wa: `Hi Revize, I'd like a website like the "${title}" project.`,
+    want: "I want one like this",
+    visit: "Visit website",
+    others: "Other projects",
+  },
+}[lang];
 ---
 
-<BaseLayout title={`${title} — Portofolio Revize`} description={summary.id}>
+<BaseLayout title={`${title} — ${t.meta}`} description={d.summary}>
   <article class="mx-auto max-w-7xl px-4 pt-28 pb-20 md:px-8 md:pt-36 md:pb-32">
-    <a href="/portofolio" class="inline-flex min-h-11 items-center font-semibold text-violet underline underline-offset-8 hover:text-plum">
-      Semua portofolio
+    <a href={href(lang, "/portofolio")} class="inline-flex min-h-11 items-center font-semibold text-violet underline underline-offset-8 hover:text-plum">
+      {t.back}
     </a>
 
     <div class="mt-6 flex flex-wrap items-center gap-3 text-sm font-semibold">
-      <span class="rounded-full border-2 border-ink/15 px-4 py-1.5">{category.id}</span>
-      <span class="rounded-full border-2 border-ink/15 px-4 py-1.5">{year}</span>
-      {concept && <span class="rounded-full bg-lime px-4 py-1.5 text-ink">Proyek konsep</span>}
+      <span class="rounded-full border-2 border-ink/15 px-4 py-1.5">{d.category}</span>
+      <span class="rounded-full border-2 border-ink/15 px-4 py-1.5">{d.year}</span>
+      {d.concept && <span class="rounded-full bg-lime px-4 py-1.5 text-ink">{t.concept}</span>}
     </div>
 
     <h1 class="mt-6 max-w-4xl text-4xl font-bold md:text-6xl">{title}</h1>
-    {client && <p class="mt-3 font-semibold text-ink/70">Klien: {client}</p>}
-    <p class="mt-6 max-w-2xl text-lg md:text-xl">{summary.id}</p>
+    {client && <p class="mt-3 font-semibold text-ink/70">{t.client}: {client}</p>}
+    <p class="mt-6 max-w-2xl text-lg md:text-xl">{d.summary}</p>
 
     <div class="mt-12 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
       <div>
         <BrowserFrame
-          src={cover}
-          alt={coverAlt.id}
+          src={project.data.cover}
+          alt={d.coverAlt}
           label={url ? new URL(url).host : title}
           mode="manual"
           sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 92vw"
         />
-        <p class="mt-3 text-sm text-ink/70">Gulir di dalam bingkai untuk melihat seluruh halaman.</p>
+        <p class="mt-3 text-sm text-ink/70">{t.hint}</p>
       </div>
 
       <div>
         <ul class="flex flex-wrap gap-2">
-          {highlights.map((h) => <li class="rounded-full bg-violet px-4 py-1.5 text-sm font-semibold text-cream">{h.id}</li>)}
+          {d.highlights.map((h) => <li class="rounded-full bg-violet px-4 py-1.5 text-sm font-semibold text-cream">{h}</li>)}
         </ul>
-        <div class="mt-8 space-y-4 text-lg [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
-          <Content />
-        </div>
+        <h2 class="mt-10 text-2xl font-bold">{t.need}</h2>
+        {d.need.map((p) => <p class="mt-4 text-lg">{p}</p>)}
+        <h2 class="mt-10 text-2xl font-bold">{t.built}</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-lg">
+          {d.built.map((b) => <li>{b}</li>)}
+        </ul>
         <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button href={waLink(`Halo Revize, saya mau website seperti proyek "${title}".`)} target="_blank" rel="noopener" class="min-h-14 px-8">
-            Mau yang seperti ini
-          </Button>
-          {url && <Button variant="outline" href={url} target="_blank" rel="noopener" class="min-h-14 px-8">Kunjungi website</Button>}
+          <Button href={waLink(t.wa)} target="_blank" rel="noopener" class="min-h-14 px-8">{t.want}</Button>
+          {url && <Button variant="outline" href={url} target="_blank" rel="noopener" class="min-h-14 px-8">{t.visit}</Button>}
         </div>
       </div>
     </div>
@@ -66,17 +98,17 @@ const { Content } = await render(project);
 
   <section class="bg-ink text-cream" aria-labelledby="others-title">
     <div class="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
-      <h2 id="others-title" class="text-2xl font-bold md:text-4xl">Proyek lain</h2>
+      <h2 id="others-title" class="text-2xl font-bold md:text-4xl">{t.others}</h2>
       <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {others.map((p) => (
           <li>
             <a
-              href={`/portofolio/${p.id}`}
+              href={href(lang, `/portofolio/${p.id}`)}
               class="flex min-h-11 flex-col rounded-3xl border border-cream/15 p-6 hover:border-lime hover:bg-cream/5 motion-safe:transition-colors"
             >
-              <span class="text-sm font-semibold text-lime">{p.data.category.id}</span>
+              <span class="text-sm font-semibold text-lime">{p.data.category[lang]}</span>
               <span class="mt-2 font-display text-xl font-bold">{p.data.title}</span>
-              <span class="mt-2 text-cream/80">{p.data.summary.id}</span>
+              <span class="mt-2 text-cream/80">{p.data.summary[lang]}</span>
             </a>
           </li>
         ))}
