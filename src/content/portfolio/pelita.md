@@ -3,7 +3,7 @@ title: "PELITA"
 concept: false
 category: { id: "Aplikasi belajar", en: "Learning app" }
 year: 2026
-order: 3
+order: 4
 cover: "./pelita.png"
 coverAlt:
   id: "Halaman depan PELITA: maskot api yang ceria, alur belajar lima langkah, contoh materi, peta belajar, dan laporan untuk sekolah"

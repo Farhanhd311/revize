@@ -3,7 +3,7 @@ title: "UMKM Nagari Pandai Sikek"
 concept: false
 category: { id: "Direktori usaha", en: "Business directory" }
 year: 2026
-order: 2
+order: 3
 cover: "./umkm-pandai-sikek.png"
 coverAlt:
   id: "Halaman depan website UMKM Nagari Pandai Sikek: foto rumah gadang, profil nagari, UMKM unggulan, dan ajakan mendaftar"

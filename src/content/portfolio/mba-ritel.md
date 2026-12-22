@@ -3,7 +3,7 @@ title: "MBA Ritel"
 concept: false
 category: { id: "Dasbor data", en: "Data dashboard" }
 year: 2026
-order: 4
+order: 11
 cover: "./mba-ritel.png"
 coverAlt:
   id: "Dasbor MBA Ritel: jumlah transaksi dan produk, grafik pasangan produk yang sering dibeli bersamaan, dan produk terlaris"
