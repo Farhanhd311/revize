@@ -2,7 +2,10 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// Frontmatter follows PRD 6.3; coverAlt added because every image needs a descriptive alt.
+// { id, en } pair: the Work section also renders on the English home page.
+const l = z.object({ id: z.string(), en: z.string() });
+
+// Frontmatter follows PRD 6.3. `cover` is a full-page screenshot (1440px wide): the browser frame scrolls through it.
 const portfolio = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/portfolio" }),
   schema: ({ image }) =>
@@ -10,13 +13,15 @@ const portfolio = defineCollection({
       title: z.string(),
       client: z.string().optional(), // empty for concept projects
       concept: z.boolean(),
-      category: z.string(),
+      category: l,
       year: z.number(),
+      order: z.number(), // lower comes first
       cover: image(),
-      coverAlt: z.string(),
+      coverAlt: l,
       url: z.string().url().optional(),
       featured: z.boolean().default(false),
-      summary: z.string(),
+      summary: l,
+      highlights: z.array(l),
     }),
 });
 

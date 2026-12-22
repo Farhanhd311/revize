@@ -10,7 +10,7 @@ export const site = {
 export const nav = [
   { label: { id: "Beranda", en: "Home" }, href: "/" },
   { label: { id: "Layanan", en: "Services" }, href: "/layanan" },
-  // TODO: tambahkan lagi { label: { id: "Portofolio", en: "Portfolio" }, href: "/portofolio" } setelah ada contoh website dan halaman daftarnya
+  { label: { id: "Portofolio", en: "Portfolio" }, href: "/portofolio" },
   { label: { id: "Tentang", en: "About" }, href: "/tentang" },
 ];
 

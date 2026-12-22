@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/layout/Button.astro";
+import PageHero from "../../components/sections/PageHero.astro";
+import Work from "../../components/sections/Work.astro";
+import ClosingCta from "../../components/sections/ClosingCta.astro";
+import { waLink } from "../../config";
+import { getLang } from "../../i18n";
+
+const t = {
+  id: {
+    title: "Portofolio Revize — Contoh Website yang Sudah Kami Buat",
+    description: "Lihat website buatan Revize untuk acara, organisasi, komunitas, dan usaha lokal. Setiap halaman diputar langsung dari atas ke bawah.",
+    label: "Portofolio",
+    heading: "Website yang sudah kami buat.",
+    lead: "Website acara, direktori usaha, aplikasi belajar, sampai dasbor data. Setiap bingkai memutar halaman aslinya.",
+    wa: "Halo Revize, saya sudah lihat portofolio dan mau buat website.",
+    cta: "Mau dibuatkan juga",
+  },
+  en: {
+    title: "Revize Portfolio — Websites We Have Built",
+    description: "See websites built by Revize for events, organizations, communities and local businesses. Each page plays from top to bottom.",
+    label: "Portfolio",
+    heading: "Websites we have built.",
+    lead: "Event websites, business directories, learning apps and data dashboards. Each frame plays the real page.",
+    wa: "Hi Revize, I've seen your portfolio and would like a website.",
+    cta: "I want one too",
+  },
+}[getLang(Astro.currentLocale)];
+---
+
+<BaseLayout title={t.title} description={t.description} headerTone="dark">
+  <PageHero label={t.label} lead={t.lead}>
+    {t.heading}
+    <Button slot="actions" href={waLink(t.wa)} target="_blank" rel="noopener" class="min-h-14 px-8">{t.cta}</Button>
+  </PageHero>
+  <Work all />
+  <ClosingCta />
+</BaseLayout>

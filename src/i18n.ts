@@ -5,7 +5,7 @@ export type L<T = string> = { id: T; en: T };
 export const getLang = (locale: string | undefined): Lang => (locale === "en" ? "en" : "id");
 
 // Pages that exist in both languages; anything else switches to the other language's home.
-const translated = ["/", "/layanan", "/tentang"];
+const translated = ["/", "/layanan", "/portofolio", "/tentang"];
 
 // "/layanan#bandingkan" -> "/en/layanan#bandingkan" for English
 export const href = (lang: Lang, path: string) => (lang === "en" ? `/en${path === "/" ? "/" : path}` : path);

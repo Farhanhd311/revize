@@ -1,49 +1,86 @@
 ---
-// Minimal detail page so carousel links don't 404. TODO (Tahap 4): tantangan/solusi/hasil, galeri, proyek lain.
+// Indonesian only: the English site links here too (case-study bodies are written in Indonesian).
 import { getCollection, render } from "astro:content";
-import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/layout/Button.astro";
+import BrowserFrame from "../../components/layout/BrowserFrame.astro";
 import { waLink } from "../../config";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("portfolio");
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  const projects = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project, others: projects.filter((p) => p.id !== project.id) },
+  }));
 }
 
-const { project } = Astro.props;
-const { title, client, concept, category, year, cover, coverAlt, url, summary } = project.data;
+const { project, others } = Astro.props;
+const { title, client, concept, category, year, cover, coverAlt, url, summary, highlights } = project.data;
 const { Content } = await render(project);
 ---
 
-<!-- TODO: remove `noindex` (and sitemap filter in astro.config.mjs) once real portfolio case studies replace placeholders. -->
-<BaseLayout title={`${title} — Contoh Website Revize`} description={summary} noindex>
+<BaseLayout title={`${title} — Portofolio Revize`} description={summary.id}>
   <article class="mx-auto max-w-7xl px-4 pt-28 pb-20 md:px-8 md:pt-36 md:pb-32">
-    <a href="/" class="inline-flex min-h-11 items-center font-semibold text-violet underline underline-offset-8 hover:text-plum">
-      Kembali ke beranda
+    <a href="/portofolio" class="inline-flex min-h-11 items-center font-semibold text-violet underline underline-offset-8 hover:text-plum">
+      Semua portofolio
     </a>
 
     <div class="mt-6 flex flex-wrap items-center gap-3 text-sm font-semibold">
-      <span class="rounded-full border-2 border-ink/15 px-4 py-1.5">{category}</span>
+      <span class="rounded-full border-2 border-ink/15 px-4 py-1.5">{category.id}</span>
       <span class="rounded-full border-2 border-ink/15 px-4 py-1.5">{year}</span>
       {concept && <span class="rounded-full bg-lime px-4 py-1.5 text-ink">Proyek konsep</span>}
     </div>
 
     <h1 class="mt-6 max-w-4xl text-4xl font-bold md:text-6xl">{title}</h1>
     {client && <p class="mt-3 font-semibold text-ink/70">Klien: {client}</p>}
-    <p class="mt-6 max-w-2xl text-lg md:text-xl">{summary}</p>
+    <p class="mt-6 max-w-2xl text-lg md:text-xl">{summary.id}</p>
 
-    <Image src={cover} alt={coverAlt} class="mt-12 aspect-video w-full rounded-[2rem] object-cover" />
+    <div class="mt-12 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
+      <div>
+        <BrowserFrame
+          src={cover}
+          alt={coverAlt.id}
+          label={url ? new URL(url).host : title}
+          mode="manual"
+          sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 92vw"
+        />
+        <p class="mt-3 text-sm text-ink/70">Gulir di dalam bingkai untuk melihat seluruh halaman.</p>
+      </div>
 
-    <div class="mt-12 max-w-2xl space-y-4 text-lg">
-      <Content />
-    </div>
-
-    <div class="mt-12 flex flex-col gap-3 sm:flex-row sm:gap-4">
-      {url && <Button variant="outline" href={url} target="_blank" rel="noopener" class="min-h-14 px-8">Kunjungi website</Button>}
-      <Button href={waLink(`Halo Revize, saya mau website seperti proyek "${title}".`)} target="_blank" rel="noopener" class="min-h-14 px-8">
-        Mau yang seperti ini
-      </Button>
+      <div>
+        <ul class="flex flex-wrap gap-2">
+          {highlights.map((h) => <li class="rounded-full bg-violet px-4 py-1.5 text-sm font-semibold text-cream">{h.id}</li>)}
+        </ul>
+        <div class="mt-8 space-y-4 text-lg [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+          <Content />
+        </div>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button href={waLink(`Halo Revize, saya mau website seperti proyek "${title}".`)} target="_blank" rel="noopener" class="min-h-14 px-8">
+            Mau yang seperti ini
+          </Button>
+          {url && <Button variant="outline" href={url} target="_blank" rel="noopener" class="min-h-14 px-8">Kunjungi website</Button>}
+        </div>
+      </div>
     </div>
   </article>
+
+  <section class="bg-ink text-cream" aria-labelledby="others-title">
+    <div class="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+      <h2 id="others-title" class="text-2xl font-bold md:text-4xl">Proyek lain</h2>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {others.map((p) => (
+          <li>
+            <a
+              href={`/portofolio/${p.id}`}
+              class="flex min-h-11 flex-col rounded-3xl border border-cream/15 p-6 hover:border-lime hover:bg-cream/5 motion-safe:transition-colors"
+            >
+              <span class="text-sm font-semibold text-lime">{p.data.category.id}</span>
+              <span class="mt-2 font-display text-xl font-bold">{p.data.title}</span>
+              <span class="mt-2 text-cream/80">{p.data.summary.id}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </BaseLayout>

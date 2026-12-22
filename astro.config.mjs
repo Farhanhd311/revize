@@ -23,8 +23,6 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      // TODO: remove this filter once placeholder portfolio entries are replaced with real case studies.
-      filter: (page) => !page.includes('/portofolio/'),
       i18n: {
         defaultLocale: 'id',
         locales: { id: 'id', en: 'en' }
